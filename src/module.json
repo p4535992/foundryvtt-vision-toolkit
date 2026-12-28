@@ -2,11 +2,11 @@
   "id": "vision-toolkit",
   "title": "Vision Toolkit",
   "description": "Control token vision, fog of war, hidden light sources and movement animations in Foundry VTT.",
-  "version": "2.1.13",
+  "version": "14.0.0-dev.1",
   "compatibility": {
-    "minimum": 12,
-    "verified": 12,
-    "maximum": 12
+    "minimum": "14",
+    "verified": "14",
+    "maximum": "14"
   },
   "authors": [
     {
@@ -39,8 +39,8 @@
         "type": "system",
         "manifest": "https://raw.githubusercontent.com/foundryvtt/dnd5e/master/system.json",
         "compatibility": {
-          "minimum": "3.2.0",
-          "verified": "3.2.0"
+          "minimum": "6.1.2",
+          "verified": "6.1.2"
         }
       }
     ],
@@ -55,42 +55,35 @@
     "conflicts": [
       {
         "id": "ignore-vision",
-        "reason": "Redundancy of features you can disable 'Ignore Vision' module if you want"
+        "reason": "Vision Toolkit already provides this feature."
       },
       {
         "id": "ignore-vision-variant",
-        "reason": "Redundancy of features you can disable 'Ignore Vision Variant' module if you want"
+        "reason": "Vision Toolkit already provides this feature."
       },
       {
         "id": "gm-token-drag-visibility-v2",
-        "reason": "Redundancy of features you can disable 'GM Token-Drag Visibility v2' module if you want"
+        "reason": "Vision Toolkit already provides this feature."
       },
       {
         "id": "no-token-vision-animation",
-        "reason": "Redundancy of features you can disable 'No Token Vision Animation' module if you want"
+        "reason": "Vision Toolkit already provides this feature."
       },
       {
         "id": "invisible-tokens-can-see-too",
-        "reason": "Redundancy of features you can disable 'Invisible tokens can see too' module if you want"
+        "reason": "Vision Toolkit already provides this feature."
       },
       {
         "id": "do-not-reveal-my-map",
-        "reason": "Redundancy of features you can disable 'Don't reveal my map' module if you want"
+        "reason": "Vision Toolkit already provides this feature."
       },
       {
         "id": "tokenwarp",
-        "reason": "Redundancy of features you can disable 'Token Warp' module if you want"
-      },
-      {
-        "id": "gm-vision",
-        "reason": "Redundancy of features you can disable 'GM Vision' module if you want"
+        "reason": "Vision Toolkit already provides this feature."
       }
     ]
   },
-  "socket": true,
   "url": "https://github.com/p4535992/foundryvtt-vision-toolkit",
-  "manifest": "https://github.com/p4535992/foundryvtt-vision-toolkit/releases/download/2.1.13/module.json",
-  "download": "https://github.com/p4535992/foundryvtt-vision-toolkit/releases/download/2.1.13/module.zip",
   "license": "https://github.com/p4535992/foundryvtt-vision-toolkit/blob/master/LICENSE",
   "readme": "https://github.com/p4535992/foundryvtt-vision-toolkit/blob/master/README.md",
   "bugs": "https://github.com/p4535992/foundryvtt-vision-toolkit/issues",

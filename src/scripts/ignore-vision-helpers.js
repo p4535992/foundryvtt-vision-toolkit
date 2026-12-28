@@ -1,60 +1,80 @@
-import CONSTANTS from "./constants.js";
+import { MODULE_ID } from "./constants.js";
+import { setting } from "./settings.js";
 
-export class IgnoreVisionHelpers {
-  static ignoreVisionEnable = false;
-  static ignoreVisionToggle;
+let ignoreVision = false;
+let dragging = false;
 
-  static registerIgnoreVision() {
-    // libWrapper.register(CONSTANTS.MODULE_ID, "SightLayer.prototype.tokenVision", tokenVision, "MIXED");
-    libWrapper.register(
-      CONSTANTS.MODULE_ID,
-      "CanvasVisibility.prototype.tokenVision",
-      IgnoreVisionHelpers.tokenVisionIgnoreVision,
-      "MIXED",
-    );
+function refresh() {
+  if (!canvas.ready) return;
+  if (!ignoreVision && !dragging) {
+    for (const token of canvas.tokens.controlled) token.initializeVisionSource();
   }
+  canvas.perception.update({ refreshVision: true });
+}
 
-  static getSceneControlButtonsIgnoreVision(controls) {
-    if (!IgnoreVisionHelpers.ignoreVisionToggle) {
-      IgnoreVisionHelpers.ignoreVisionToggle = {
-        name: "ignoreVision",
-        title: game.i18n.localize(`${CONSTANTS.MODULE_ID}.toggle`),
-        icon: "far fa-eye-slash",
-        toggle: true,
-        active: IgnoreVisionHelpers.ignoreVisionEnable,
-        onClick: IgnoreVisionHelpers._handleToggleIgnoreVision,
-        visible: game.user.isGM,
-      };
-    }
-    const tokenControls = controls.find((group) => group.name === "token").tools;
-    tokenControls.push(IgnoreVisionHelpers.ignoreVisionToggle);
-  }
-
-  static tokenVisionIgnoreVision(wrapped) {
-    if (IgnoreVisionHelpers.ignoreVisionEnable && game.user.isGM) {
-      return false;
-    }
-    return wrapped();
-  }
-
-  static handleKeybindingIgnoreVision(value) {
-    if (!game.user.isGM || game.settings.get("core", "noCanvas")) {
-      return false;
-    }
-    const newToggleState = !IgnoreVisionHelpers.ignoreVisionEnable;
-    IgnoreVisionHelpers.ignoreVisionToggle.active = newToggleState;
+function setIgnored(value) {
+  ignoreVision = value;
+  const tool = ui.controls.controls?.tokens?.tools.ignoreVision;
+  if (tool && tool.active !== value) {
+    tool.active = value;
     ui.controls.render();
-    IgnoreVisionHelpers._handleToggleIgnoreVision(newToggleState);
-
-    return true;
   }
+  refresh();
+}
 
-  static _handleToggleIgnoreVision(toggled) {
-    IgnoreVisionHelpers.ignoreVisionEnable = toggled;
-    if (foundry.utils.isNewerVersion(game.version, 12)) {
-      canvas.visibility.refresh();
-    } else {
-      canvas.effects.visibility.refresh();
+export function toggleIgnoreVision() {
+  if (!game.user.isGM || game.settings.get("core", "noCanvas") || !canvas.ready) return false;
+  setIgnored(!ignoreVision);
+  return true;
+}
+
+function addControl(controls) {
+  const tools = controls.tokens?.tools;
+  if (!tools) return;
+  tools.ignoreVision = {
+    name: "ignoreVision",
+    title: `${MODULE_ID}.toggle`,
+    icon: "fa-solid fa-eye-slash",
+    order: Object.keys(tools).length + 1,
+    toggle: true,
+    active: ignoreVision,
+    onChange: (_event, active) => setIgnored(active),
+  };
+}
+
+// A cancelled waypoint is still a drag. Only finalization ends the override.
+function startDrag(wrapped, event) {
+  const result = wrapped(event);
+  if (setting("disableVisionOnDragAsGM") && canvas.tokens.controlled.some((token) => token.hasSight)) {
+    dragging = true;
+    refresh();
+  }
+  return result;
+}
+
+function finishDrag(wrapped, event) {
+  try {
+    return wrapped(event);
+  } finally {
+    if (dragging) {
+      dragging = false;
+      refresh();
     }
   }
+}
+
+export function registerIgnoreVision() {
+  if (!game.user.isGM) return;
+  Hooks.on("getSceneControlButtons", addControl);
+  Hooks.on("canvasTearDown", () => {
+    dragging = false;
+  });
+  libWrapper.register(
+    MODULE_ID,
+    "CONFIG.Canvas.groups.visibility.groupClass.prototype.tokenVision",
+    (wrapped) => wrapped() && !ignoreVision && !dragging,
+    "WRAPPER",
+  );
+  libWrapper.register(MODULE_ID, "CONFIG.Token.objectClass.prototype._initializeDragLeft", startDrag, "WRAPPER");
+  libWrapper.register(MODULE_ID, "CONFIG.Token.objectClass.prototype._finalizeDragLeft", finishDrag, "WRAPPER");
 }

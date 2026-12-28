@@ -1,60 +1,27 @@
-import { registerKeyBindings, registerSettings } from "./scripts/settings.js";
-import { HiddenTokenCanSeeAndLightHelpers } from "./scripts/hidden-token-can-see-and-light-helpers.js";
-import { GmVisionHelpers } from "./scripts/gm-vision-helpers.js";
-import { DisableVisionOnDragAsGMHelpers } from "./scripts/disable-vision-on-drag-as-gm-helpers.js";
-import { DoNotRevealMyMapHelpers } from "./scripts/do-not-reveal-my-map-helpers.js";
-import { NoTokenAnimationClassHelpers } from "./scripts/no-token-animation-helpers.js";
-import { IgnoreVisionHelpers } from "./scripts/ignore-vision-helpers.js";
-import Logger from "./scripts/logger.js";
-import { RevealObservableTokensHelpers } from "./scripts/reveal-observable-tokens-helpers.js";
-import { TokenWarpHelpers } from "./scripts/token-warp-helpers.js";
+import { MODULE_ID } from "./scripts/constants.js";
+import { registerSettings, registerShortcut } from "./scripts/settings.js";
+import { registerGmVision, refreshGmVision, toggleGmVision } from "./scripts/gm-vision-helpers.js";
+import { registerIgnoreVision, toggleIgnoreVision } from "./scripts/ignore-vision-helpers.js";
+import { registerHiddenSources } from "./scripts/hidden-token-can-see-and-light-helpers.js";
+import { registerObservableTokens } from "./scripts/reveal-observable-tokens-helpers.js";
+import { onPreMoveToken } from "./scripts/token-movement.js";
 
 Hooks.once("init", () => {
-  registerSettings();
-  registerKeyBindings();
-
-  IgnoreVisionHelpers.registerIgnoreVision();
-
-  DisableVisionOnDragAsGMHelpers.registerDisableVisionOnDragAsGM();
+  registerSettings(refreshGmVision);
+  registerShortcut("toggleVision", "KeyI", toggleIgnoreVision);
+  if (!game.modules.get("gm-vision")?.active) registerShortcut("activeGmVision", "KeyG", toggleGmVision);
 });
 
 Hooks.once("setup", () => {
-  if (foundry.utils.isNewerVersion(game.version, 11)) {
-    GmVisionHelpers.registerGmVision();
-    RevealObservableTokensHelpers.registerRevealObservableTokens();
-  } else {
-    if (!game.settings.get("core", "noCanvas")) {
-      Hooks.once("canvasInit", () => {
-        GmVisionHelpers.registerGmVision();
-        RevealObservableTokensHelpers.registerRevealObservableTokens();
-      });
-    }
+  if (game.settings.get("core", "noCanvas")) return;
+  if (!game.modules.get("lib-wrapper")?.active || !globalThis.libWrapper) {
+    if (game.user.isGM) ui.notifications.error(game.i18n.localize(`${MODULE_ID}.missingLibWrapper`));
+    return;
   }
 
-  HiddenTokenCanSeeAndLightHelpers.registerVisionSourceCalculation();
-  HiddenTokenCanSeeAndLightHelpers.registerLightSourceCalculation();
-});
-
-Hooks.once("ready", () => {
-  // Do anything once the module is ready
-  if (!game.modules.get("lib-wrapper")?.active && game.user?.isGM) {
-    let word = "install and activate";
-    if (game.modules.get("lib-wrapper")) word = "activate";
-    throw Logger.error(`Requires the 'libWrapper' module. Please ${word} it.`);
-  }
-  // if (!game.modules.get("socketlib")?.active && game.user?.isGM) {
-  //   let word = "install and activate";
-  //   if (game.modules.get("socketlib")) word = "activate";
-  //   throw Logger.error(`Requires the 'socketlib' module. Please ${word} it.`);
-  // }
-});
-
-Hooks.on("getSceneControlButtons", (controls) => {
-  IgnoreVisionHelpers.getSceneControlButtonsIgnoreVision(controls);
-});
-
-Hooks.on("preUpdateToken", (token, changes, data, userId) => {
-  DoNotRevealMyMapHelpers.registerDoNotRevealMyMapPreUpdateToken(token, changes, data, userId);
-  NoTokenAnimationClassHelpers.registerNoTokenAnimationPreUpdateToken(token, changes, data, userId);
-  TokenWarpHelpers.registerTokenWarpPreUpdateToken(token, changes, data, userId);
+  registerIgnoreVision();
+  registerGmVision();
+  registerObservableTokens();
+  registerHiddenSources();
+  Hooks.on("preMoveToken", onPreMoveToken);
 });

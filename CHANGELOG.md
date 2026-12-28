@@ -4,12 +4,26 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dates f
 
 ## [Unreleased]
 
+### Added
+
+- Support Foundry 14 scene controls, token visibility, canvas filters and movement paths.
+- Complete German translations for all settings and keybindings.
+
 ### Changed
 
+- Target Foundry 14 for the development build. Keep the existing module ID, shortcuts and setting keys.
+- Align GM Vision and Reveal Observable Tokens with upstream versions 2.0.5 and 2.0.3. Defer to the standalone modules when active.
+- Apply vision changes in the current scene and keep GM drag overrides local to the client.
 - License the original Vision Toolkit work under MIT and document the separate terms for third-party contributions.
 - Separate installation and usage from the settings and development guides in the wiki.
 - Move translations to `src/lang/`, use lowercase hyphenated filenames and load JavaScript through explicit relative imports.
 - Align package metadata and module constants with the Foundry manifest.
+
+### Fixed
+
+- Evaluate the actual movement path without submitting a second token update. Respect zero coordinates, scene exclusions and explicit animation options.
+- Recheck hidden-token sight and light sources when settings change.
+- Preserve Foundry’s own visibility and detection results before adding the striped overlay.
 
 ### Removed
 

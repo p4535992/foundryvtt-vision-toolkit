@@ -4,7 +4,7 @@ Vision Toolkit runs as native JavaScript modules. The current source tree has no
 
 ## Local setup
 
-1. Use a separate Foundry VTT 12 test world with D&D 5e and libWrapper. Keep the checkout outside Foundry’s data directory.
+1. Use a separate Foundry VTT 14 test world with D&D 5e 6.1.2 or later and libWrapper. Keep the checkout outside Foundry’s data directory.
 2. With Foundry stopped, copy the **contents** of [src/](../src/) into a new `Data/modules/vision-toolkit/` directory. The manifest must be at `Data/modules/vision-toolkit/module.json`. Keep any existing installation separate.
 3. Start Foundry and enable libWrapper and Vision Toolkit. Run the [GM and player checks](verification.md).
 4. After editing JavaScript, copy the changed files into the same relative paths and reload the clients. Restart Foundry after editing the manifest.
@@ -18,9 +18,11 @@ Vision Toolkit runs as native JavaScript modules. The current source tree has no
 | [src/scripts/constants.js](../src/scripts/constants.js) | Module ID, title, version and base path                             |
 | [src/scripts/settings.js](../src/scripts/settings.js)   | World settings, client settings and GM keybindings                  |
 | [src/scripts/](../src/scripts/)                         | Vision and movement helpers, the hatching filter and logger         |
-| [src/lang/](../src/lang/)                               | English strings and a partial German translation                    |
+| [src/lang/](../src/lang/)                               | English and German translations                                     |
 | [package.json](../package.json)                         | Private JavaScript package metadata                                 |
 | [wiki/](README.md)                                      | Versioned user and development guides                               |
+
+See [runtime behavior](runtime.md) for role checks, visibility filters and movement decisions.
 
 ## Filename guidelines
 
@@ -38,6 +40,6 @@ Write the [project README](../README.md) for GMs and players. Keep the summary, 
 
 Keep `id`, `title` and `version` in the manifest consistent with `MODULE_ID`, `MODULE_TITLE` and `MODULE_VERSION`. The package name and version match the manifest ID and version. Keep the package license reference pointed at [LICENSE](../LICENSE).
 
-Record work under `## [Unreleased]` in the [changelog](../CHANGELOG.md). At release time, move the notes under a dated heading such as `## [2.1.13] - 2024-07-23`, grouped by change type. The current download links still point to the published version. Local source edits do not update those assets.
+Record work under `## [Unreleased]` in the [changelog](../CHANGELOG.md). At release time, move the notes under a dated heading such as `## [2.1.13] - 2024-07-23`, grouped by change type. The development manifest omits release URLs. Add the update feed and the matching ZIP URL when packaging a release. Keep the Foundry 12 release links separate.
 
 Review [third-party notices](../THIRD_PARTY_NOTICES.md) and retain the applicable licenses with any distribution. Check that the release manifest points to its matching ZIP and that the archive contains `vision-toolkit/module.json` before sharing installation links.

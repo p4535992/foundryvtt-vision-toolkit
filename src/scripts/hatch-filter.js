@@ -1,6 +1,13 @@
-export class HatchFilter extends AbstractBaseFilter {
+export class HatchFilter extends foundry.canvas.rendering.filters.AbstractBaseFilter {
+  static #instance;
+
+  static get shared() {
+    return (this.#instance ??= this.create());
+  }
+
   /** @override */
-  static vertexShader = `\
+  static _createVertexShader() {
+    return `\
         attribute vec2 aVertexPosition;
 
         uniform vec4 inputSize;
@@ -20,9 +27,11 @@ export class HatchFilter extends AbstractBaseFilter {
             gl_Position = vec4((projectionMatrix * vec3(position, 1.0)).xy, 0.0, 1.0);
         }
     `;
+  }
 
   /** @override */
-  static fragmentShader = `\
+  static _createFragmentShader() {
+    return `\
         varying vec2 vTextureCoord;
         varying float vOffset;
 
@@ -38,6 +47,7 @@ export class HatchFilter extends AbstractBaseFilter {
             gl_FragColor = vec4(y, y, y, 1.0) * alpha;
         }
     `;
+  }
 
   /** @override */
   static defaultUniforms = {
@@ -52,7 +62,7 @@ export class HatchFilter extends AbstractBaseFilter {
 
     uniforms.origin.x = worldTransform.tx;
     uniforms.origin.y = worldTransform.ty;
-    uniforms.thickness = (canvas.dimensions.size / 25) * canvas.stage.scale.x;
+    uniforms.thickness = 4 * canvas.dimensions.uiScale * canvas.stage.scale.x;
 
     super.apply(filterManager, input, output, clearMode, currentState);
   }

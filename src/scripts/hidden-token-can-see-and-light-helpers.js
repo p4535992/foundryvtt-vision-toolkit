@@ -1,76 +1,33 @@
-import CONSTANTS from "./constants.js";
+import { MODULE_ID } from "./constants.js";
+import { setting } from "./settings.js";
 
-export class HiddenTokenCanSeeAndLightHelpers {
-  static registerVisionSourceCalculation() {
-    libWrapper.register(
-      CONSTANTS.MODULE_ID,
-      "Token.prototype._isVisionSource",
-      function (wrapped) {
-        const visible = wrapped();
-        if (visible) {
-          return true;
-        }
+function hiddenVision(wrapped) {
+  if (wrapped()) return true;
+  return (
+    this.document.hidden &&
+    setting("invisibleTokensCanSee") &&
+    !this.isPreview &&
+    canvas.visibility.tokenVision &&
+    this.hasSight &&
+    this.document.level === canvas.level.id &&
+    (this.controlled || this.isOwner)
+  );
+}
 
-        // If setting is not enabled or token is not hidden, don't change the behavior
-        if (!game.settings.get(CONSTANTS.MODULE_ID, "invisibleTokensCanSee") || !this.document.hidden) {
-          return false;
-        }
-        if (foundry.utils.isNewerVersion(game.version, 12)) {
-          if (!canvas.visibility.tokenVision || !this.hasSight || game.user.isGM) {
-            return false;
-          }
-        } else {
-          if (!canvas.effects.visibility.tokenVision || !this.hasSight || game.user.isGM) {
-            return false;
-          }
-        }
-        return this.controlled || this.isOwner;
-      },
-      "WRAPPER",
-    );
+function hiddenLight(wrapped) {
+  if (wrapped()) return true;
+  const { hidden, light } = this.document;
+  if (!hidden || !setting("invisibleTokensEmitLight") || light.negative || !(light.dim || light.bright)) return false;
+  return (
+    canvas.darknessLevel >= light.darkness.min &&
+    canvas.darknessLevel <= light.darkness.max &&
+    !this.document.hasStatusEffect(CONFIG.specialStatusEffects.BURROW)
+  );
+}
 
-    // NON SERVE E VA IN CONFLITTO
-    // libWrapper.register(
-    //   CONSTANTS.MODULE_ID,
-    //   "Token.prototype.isVisible",
-    //   function (wrapped) {
-    //     const visible = wrapped();
-    //     if (visible) {
-    //       return true;
-    //     }
-
-    //     // If setting is not enabled or token is not hidden, don't change the behavior
-    //     if (!game.settings.get(CONSTANTS.MODULE_ID, "invisibleTokensCanSee") || !this.document.hidden) {
-    //       return false;
-    //     }
-    //     return !game.user.isGM && (this.controlled || this.isOwner);
-    //   },
-    //   "WRAPPER"
-    // );
+export function registerHiddenSources() {
+  if (!game.user.isGM) {
+    libWrapper.register(MODULE_ID, "CONFIG.Token.objectClass.prototype._isVisionSource", hiddenVision, "WRAPPER");
   }
-
-  static registerLightSourceCalculation() {
-    libWrapper.register(
-      CONSTANTS.MODULE_ID,
-      "Token.prototype.emitsLight",
-      function (wrapped) {
-        const visible = wrapped();
-        if (visible) {
-          return true;
-        }
-
-        // If setting is not enabled or token is not hidden, don't change the behavior
-        if (!game.settings.get(CONSTANTS.MODULE_ID, "invisibleTokensEmitLight") || !this.document.hidden) {
-          return false;
-        }
-        let light = this.document.light;
-        if (!(light.dim || light.bright)) {
-          return false;
-        }
-        const darkness = canvas.darknessLevel;
-        return darkness.between(light.darkness.min, light.darkness.max);
-      },
-      "WRAPPER",
-    );
-  }
+  libWrapper.register(MODULE_ID, "CONFIG.Token.objectClass.prototype._isLightSource", hiddenLight, "WRAPPER");
 }

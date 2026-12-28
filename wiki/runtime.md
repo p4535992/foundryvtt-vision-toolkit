@@ -1,0 +1,32 @@
+# Vision and movement in Foundry 14
+
+Vision Toolkit 14 targets Foundry 14. The last published Foundry 12 build is [2.1.13](https://github.com/p4535992/foundryvtt-vision-toolkit/releases/tag/2.1.13). Existing worlds keep the `vision-toolkit` namespace and the same 14 setting keys. The German translation now covers all settings and both shortcuts.
+
+## Comparison with the upstream modules
+
+| Feature                                                                                                      | Behavior in 2.1.13                                                                                   | Foundry 14 implementation                                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [GM Vision 2.0.5](https://github.com/dev7355608/gm-vision/tree/v2.0.5/scripts)                               | Used the old control array and jQuery render hook. Could reveal a token excluded by a canvas filter. | Uses the lighting button in the rendered controls, the current keyboard manager and a GM-only illumination shader. Respects preview, level and filtering checks.   |
+| [Reveal Observable Tokens 2.0.3](https://github.com/dev7355608/reveal-observable-tokens/tree/v2.0.3/scripts) | Tested visibility around the token center with an estimated tolerance.                               | Uses the result of Foundry’s own visibility test, including the token’s visibility points and special senses. Only eligible, previously unseen tokens get stripes. |
+| Shared detection filter                                                                                      | Used global filter classes and shader strings.                                                       | Implements the Foundry 14 shader factories. A shared, lazily created filter sizes stripes to the canvas UI scale and zoom.                                         |
+
+Both upstream modules declare support starting at Foundry 13. This implementation uses Foundry 14 movement and level APIs. See [third-party notices](../THIRD_PARTY_NOTICES.md) for attribution.
+
+## Client isolation
+
+[Startup](../src/module.js) registers the settings and restricted keybindings during `init`. At `setup` the module checks canvas availability and libWrapper. It registers only the visibility wrapper relevant to that client. An active standalone module takes precedence over its corresponding built-in feature.
+
+- [GM Vision](../src/scripts/gm-vision-helpers.js) changes the rendered view on the GM client. The fog overlay and darkness filter belong to the current canvas. The toggle does not update a scene document or another user’s settings.
+- [Ignore Token Vision](../src/scripts/ignore-vision-helpers.js) uses separate flags for the GM toggle and a drag. Completing or cancelling a drag clears only the temporary flag. This preserves manual overrides and leaves scene token vision unchanged.
+- [Reveal Observable Tokens](../src/scripts/reveal-observable-tokens-helpers.js) first asks Foundry whether the token is visible. An extra reveal requires an actor with at least Observer permission. Hidden tokens, previews, filtered tokens and tokens culled on other levels stay excluded.
+- [Hidden sources](../src/scripts/hidden-token-can-see-and-light-helpers.js) make sight and positive light independent. A player needs ownership or control for hidden sight. Changing either setting re-evaluates hidden tokens so an existing source can also be removed.
+
+## Movement
+
+The old Token Warp handler ran on every token update, read undefined variables and could initiate another update from the first one. [Movement handling](../src/scripts/token-movement.js) now runs on the initiating client through [preMoveToken](https://foundryvtt.com/api/v14/functions/hookEvents.preMoveToken.html). It reads the completed part of the movement path, leaving pending steps, coordinates and destination validation to Foundry.
+
+The **Q** modifier still skips animation. The old code also read the Elevation Ruler pathfinding shortcut and tried to reconstruct the destination from ruler segments. This version leaves pathfinding and elevation to Foundry and does not bind that third-party shortcut.
+
+The handler preserves explicit animation suppression. It applies the GM override and the applicable Token Warp settings, then checks each travelled segment for a wall collision or a level change when required. An excluded scene skips Token Warp only. For animated moves, an explicit speed or duration takes precedence over the configured default. A single update operation can cover several tokens, so disabling animation affects that operation.
+
+[Settings and defaults](configuration.md) · [Verification](verification.md)

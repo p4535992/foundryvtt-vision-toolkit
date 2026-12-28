@@ -20,7 +20,14 @@ The Ignore Vision history also includes the Foundry 10 changes by mark pearce.
 
 ### GM drag and movement animations
 
-The two MAClavell projects listed above correspond to [GM token dragging](src/scripts/disable-vision-on-drag-as-gm-helpers.js) and [token movement animations](src/scripts/no-token-animation-helpers.js). The repository retains the [GNU General Public License, version 3](LICENSES/GPL-3.0.txt). Review the origin and permissions of these implementations before distributing the combined module as MIT-only.
+The two MAClavell projects listed above were credited for [GM token dragging](https://github.com/p4535992/foundryvtt-vision-toolkit/blob/2.1.13/src/scripts/disable-vision-on-drag-as-gm-helpers.js) and [movement animations](https://github.com/p4535992/foundryvtt-vision-toolkit/blob/2.1.13/src/scripts/no-token-animation-helpers.js) in the Foundry 12 release. The repository retains the [GNU General Public License, version 3](LICENSES/GPL-3.0.txt). Review the origin and permissions of these implementations before distributing the combined module as MIT-only.
+
+### Vision and detection filters
+
+Vision Toolkit adapts the detection filter and vision behavior from [GM Vision 2.0.5](https://github.com/dev7355608/gm-vision/tree/v2.0.5/scripts) and [Reveal Observable Tokens 2.0.3](https://github.com/dev7355608/reveal-observable-tokens/tree/v2.0.3/scripts). Both use the [MIT permission notice and disclaimer](LICENSE).
+
+- Copyright (c) 2023 dev7355608 (GM Vision)
+- Copyright (c) 2024 dev7355608 (Reveal Observable Tokens)
 
 ### Historical MIT notice
 

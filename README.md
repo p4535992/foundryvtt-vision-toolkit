@@ -6,7 +6,7 @@
 ![Latest Release Download Count](https://img.shields.io/github/downloads/p4535992/foundryvtt-vision-toolkit/latest/module.zip?color=2b82fc&label=DOWNLOADS&style=for-the-badge)
 [![Forge Installs](https://img.shields.io/badge/dynamic/json?label=Forge%20Installs&query=package.installs&suffix=%25&url=https%3A%2F%2Fforge-vtt.com%2Fapi%2Fbazaar%2Fpackage%2Fvision-toolkit&colorB=006400&style=for-the-badge)](https://forge-vtt.com/bazaar#package=vision-toolkit)
 ![Foundry Core Compatible Version](https://img.shields.io/badge/dynamic/json.svg?url=https%3A%2F%2Fraw.githubusercontent.com%2Fp4535992%2Ffoundryvtt-vision-toolkit%2Fmaster%2Fsrc%2Fmodule.json&label=Foundry%20Version&query=$.compatibility.verified&colorB=orange&style=for-the-badge)
-![Latest Version](https://img.shields.io/badge/dynamic/json.svg?url=https%3A%2F%2Fraw.githubusercontent.com%2Fp4535992%2Ffoundryvtt-vision-toolkit%2Fmaster%2Fsrc%2Fmodule.json&label=Latest%20Release&prefix=v&query=$.version&colorB=red&style=for-the-badge)
+![Latest release](https://img.shields.io/github/v/release/p4535992/foundryvtt-vision-toolkit?style=for-the-badge)
 [![Foundry Hub Endorsements](https://img.shields.io/endpoint?logoColor=white&url=https%3A%2F%2Fwww.foundryvtt-hub.com%2Fwp-json%2Fhubapi%2Fv1%2Fpackage%2Fvision-toolkit%2Fshield%2Fendorsements&style=for-the-badge)](https://www.foundryvtt-hub.com/package/vision-toolkit/)
 ![GitHub all releases](https://img.shields.io/github/downloads/p4535992/foundryvtt-vision-toolkit/total?style=for-the-badge)
 
@@ -17,7 +17,7 @@
 
 Vision Toolkit lets a GM move tokens without losing sight of the map. You can brighten a dark scene, see which tokens are outside the party’s view and skip movement animations that would reveal rooms behind walls.
 
-**Compatibility** · Foundry VTT 12 · D&D 5e 3.2.0 or later · [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) required
+**Development version 14.0.0-dev.1** · Foundry VTT 14 · D&D 5e 6.1.2 or later · [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) required
 
 [Settings guide](wiki/configuration.md) · [Documentation](wiki/README.md) · [Changelog](CHANGELOG.md)
 
@@ -27,10 +27,10 @@ Vision Toolkit lets a GM move tokens without losing sight of the map. You can br
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | See the whole map while moving a sighted token       | Press **Ctrl+I** or select **Ignore Token Vision** in the token controls. Toggle it again to return to the token’s view. |
 | See through fog and brighten the scene               | Press **Ctrl+G** or right-click **Lighting Controls**. A solid light bulb indicates that GM Vision is active.            |
-| Keep the map visible only during a drag              | Enable the GM drag option. Dropping the token or cancelling the drag restores token vision.                              |
-| Move a token through a wall without showing the path | Leave **Do not reveal map on moving through wall** enabled. You can also disable all GM movement animations.             |
+| Keep the map visible only during a drag              | Enable **Ignore Token Vision While Dragging**. Dropping the token or cancelling the drag restores token vision.          |
+| Move a token through a wall without showing the path | Leave **Skip Animation Through Walls** enabled. You can also disable all GM movement animations.                         |
 
-GM Vision marks hidden or otherwise unseen tokens with diagonal stripes.
+While active, GM Vision marks hidden or otherwise unseen tokens with diagonal stripes.
 
 ![A token with the striped GM Vision overlay](wiki/demo.png)
 
@@ -38,16 +38,13 @@ Under **Configure Settings → Vision Toolkit**, the GM can also let hidden toke
 
 ## Installation
 
-1. Open **Setup → Add-on Modules → Install Module** in Foundry.
-2. Install **libWrapper**, then search for **Vision Toolkit**. For manual installation, paste the [2.1.13 manifest URL](https://github.com/p4535992/foundryvtt-vision-toolkit/releases/download/2.1.13/module.json) into **Manifest URL** and select **Install**.
-3. Open your world and enable **libWrapper** and **Vision Toolkit** under **Manage Modules**. Disable [modules with overlapping features](wiki/configuration.md#other-modules).
-4. As GM, select a token with sight on a scene with token vision enabled. Press **Ctrl+I** twice to compare the map with the token’s view.
+The Foundry 14 version is a development build. For a test world, follow [local setup](wiki/development.md#local-setup). The published [2.1.13 manifest](https://github.com/p4535992/foundryvtt-vision-toolkit/releases/download/2.1.13/module.json) and [ZIP](https://github.com/p4535992/foundryvtt-vision-toolkit/releases/download/2.1.13/module.zip) are for Foundry 12.
 
-For an offline installation, extract the release’s [module.zip](https://github.com/p4535992/foundryvtt-vision-toolkit/releases/download/2.1.13/module.zip) into `Data/modules/`. Check that the manifest is at `Data/modules/vision-toolkit/module.json`, restart Foundry and enable both modules.
+1. In **Setup → Add-on Modules → Install Module**, install **libWrapper**.
+2. Open the world and enable **libWrapper** and **Vision Toolkit** under **Manage Modules**. Check [overlapping modules](wiki/configuration.md#other-modules).
+3. Select a sighted token as GM. Press **Ctrl+I** twice to compare the full map with the token’s view. Use **Ctrl+G** to inspect a dark room without changing what players can see.
 
 ## Issues
-
-If token movement triggers an error, see [Token Warp troubleshooting](wiki/configuration.md#troubleshooting).
 
 Search [GitHub Issues](https://github.com/p4535992/foundryvtt-vision-toolkit/issues) before opening a report. Include the Foundry, system, Vision Toolkit and libWrapper versions, the affected user’s role and the steps to reproduce the problem. You can also use [Bug Reporter](https://foundryvtt.com/packages/bug-reporter/).
 

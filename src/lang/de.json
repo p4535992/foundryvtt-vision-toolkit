@@ -3,9 +3,72 @@
     "keybinding": {
       "toggleVision": {
         "name": "Sicht umschalten",
-        "hint": " "
+        "hint": "Die Sicht der ausgewählten Figuren für die Spielleitung ignorieren."
+      },
+      "activeGmVision": {
+        "name": "Spielleitersicht umschalten",
+        "hint": "Die Szene aufhellen und Nebel und Figuren für die Spielleitung aufdecken."
       }
     },
-    "toggle": "Sicht der Figuren ignorieren"
+    "toggle": "Sicht der Figuren ignorieren",
+    "missingLibWrapper": "Vision Toolkit benötigt libWrapper. Bitte das Modul installieren und aktivieren und die Welt neu laden.",
+    "setting": {
+      "disableVisionOnDragAsGM": {
+        "name": "Beim Ziehen die Sicht ignorieren",
+        "hint": "Beim Ziehen einer sehenden Figur die ganze Karte anzeigen. Beim Ablegen oder Abbrechen zur vorherigen Ansicht zurückkehren."
+      },
+      "noTokenAnimationAsGM": {
+        "name": "Bewegungen der Spielleitung nicht animieren",
+        "hint": "Bewegungen ohne Animation ausführen, wenn die Spielleitung sie auslöst."
+      },
+      "enableGmVision": {
+        "name": "Spielleitersicht aktivieren",
+        "hint": "Erlaubt der Spielleitung die Szene aufzuhellen und verborgene Figuren zu sehen. Das eigenständige Modul GM Vision hat Vorrang."
+      },
+      "enableRevealObservableTokens": {
+        "name": "Beobachtbare Figuren anzeigen",
+        "hint": "Nicht versteckte Figuren mit Beobachter- oder Besitzerrechten außerhalb des Sichtfelds schraffiert anzeigen. Das eigenständige Modul hat Vorrang."
+      },
+      "activeGmVision": {
+        "name": "Spielleitersicht",
+        "hint": "Nebel und Figuren für diese Spielleitung aufdecken."
+      },
+      "doNotRevealMyMap": {
+        "name": "Bewegungen durch Wände nicht animieren",
+        "hint": "Bei blockierenden Wänden und Ebenenwechseln die Animation überspringen. Diese Option ist unabhängig von Token Warp."
+      },
+      "invisibleTokensCanSee": {
+        "name": "Versteckte Figuren können sehen",
+        "hint": "Spieler können durch ihre versteckten Figuren mit Sicht auf der aktuellen Ebene sehen."
+      },
+      "invisibleTokensEmitLight": {
+        "name": "Versteckte Figuren strahlen Licht aus",
+        "hint": "Licht im eingestellten Dunkelheitsbereich beibehalten. Das Licht kann den Standort verraten."
+      },
+      "tokenWarpEnable": {
+        "name": "Token Warp aktivieren",
+        "hint": "Die folgenden Optionen verwenden. Beim Bewegen Q gedrückt halten, um die Animation zu überspringen."
+      },
+      "tokenWarpWallsCancelTokenAnimation": {
+        "name": "Bewegung der Spielleitung durch Wände",
+        "hint": "Animation bei blockierenden Wänden und Ebenenwechseln für die Spielleitung überspringen."
+      },
+      "tokenWarpDefaultTokenAnimationSwitch": {
+        "name": "Bewegungen standardmäßig nicht animieren",
+        "hint": "Figuren in Szenen mit aktivem Token Warp sofort versetzen."
+      },
+      "tokenWarpExcludedScenes": {
+        "name": "Ausgeschlossene Szenen",
+        "hint": "Szenen-IDs oder UUIDs mit Semikolon trennen. Die Ausnahmen gelten nur für Token Warp."
+      },
+      "tokenWarpDefaultTokenAnimation": {
+        "name": "Bewegungsgeschwindigkeit",
+        "hint": "Standardgeschwindigkeit der Animation in Rasterfeldern pro Sekunde."
+      },
+      "debug": {
+        "name": "Debugging aktivieren",
+        "hint": "Übersprungene Animationen in der Browserkonsole protokollieren."
+      }
+    }
   }
 }

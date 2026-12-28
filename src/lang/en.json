@@ -3,72 +3,71 @@
     "keybinding": {
       "toggleVision": {
         "name": "Toggle Token Vision",
-        "hint": " "
+        "hint": "Ignore the selected tokens’ vision on the GM canvas."
       },
       "activeGmVision": {
         "name": "Toggle GM Vision",
-        "hint": " "
+        "hint": "Brighten the scene and reveal fog and tokens on the GM canvas."
       }
     },
     "toggle": "Ignore Token Vision",
+    "missingLibWrapper": "Vision Toolkit requires libWrapper. Install and enable it, then reload the world.",
     "setting": {
       "disableVisionOnDragAsGM": {
-        "name": "Disable the token vision when is dragged from a GM",
-        "hint": "Disables the vision limitation when dragging a token as a GM (Useful for not show the map to player when you move some token on the map)"
+        "name": "Ignore Token Vision While Dragging",
+        "hint": "Show the whole map to the GM while dragging a sighted token. Restore the previous view on drop or cancellation."
       },
       "noTokenAnimationAsGM": {
         "name": "Disable Token Movement Animations for GM",
-        "hint": "Dragging and dropping tokens around the map will resolve instantly instead of sliding."
+        "hint": "Skip the animation for moves initiated by a GM."
       },
       "enableGmVision": {
         "name": "Enable GM Vision",
-        "hint": "A embedded version of the module 'GM Vision'"
+        "hint": "Allow GMs to toggle a brighter view that reveals fog and unseen tokens. The standalone GM Vision module takes precedence."
       },
       "enableRevealObservableTokens": {
         "name": "Enable Reveal Observable Tokens",
-        "hint": "A embedded version of the module 'Reveal Observable Tokens'"
+        "hint": "Show players non-hidden tokens they can observe or own. Stripe tokens outside normal vision. The standalone module takes precedence."
+      },
+      "activeGmVision": {
+        "name": "GM Vision",
+        "hint": "Show fog and unseen tokens to this GM."
       },
       "doNotRevealMyMap": {
-        "name": "Do not reveal map on moving through wall",
-        "hint": "Cancels the animation of a token if it would be moved through a wall to prevent showing parts of a map a player should not be able to see."
+        "name": "Skip Animation Through Walls",
+        "hint": "Skip movement animations that cross a blocking wall or change level. This setting works independently of Token Warp."
       },
       "invisibleTokensCanSee": {
-        "name": "Invisible tokens can see",
-        "hint": "By default invisible tokens loose sight. If you check this setting, this behavior changes."
+        "name": "Hidden Tokens Can See",
+        "hint": "Let players see through their hidden tokens with sight on the current level."
       },
       "invisibleTokensEmitLight": {
-        "name": "Invisible tokens emit light",
-        "hint": "Tokens with a light source still emit light if they are invisible."
-      },
-      "reset": {
-        "name": "Reset settings to default",
-        "label": "Reset Settings To Default",
-        "hint": "This will reset all of the settings of back to the active game system's default."
-      },
-      "debug": {
-        "name": "Enable debugging",
-        "label": "Prints debug messages to the console",
-        "hint": "Prints debug messages to the console"
+        "name": "Hidden Tokens Emit Light",
+        "hint": "Keep light from hidden tokens within its darkness range. The light may reveal their location."
       },
       "tokenWarpEnable": {
-        "name": "Enable token warp",
-        "hint": "Helps GMs to avoid revealing their maps by automatically cancelling the dragged tokens' movement animation, when there is a wall in their path."
+        "name": "Enable Token Warp",
+        "hint": "Use the movement options below. Hold Q when moving to skip the animation."
       },
       "tokenWarpWallsCancelTokenAnimation": {
-        "name": "Walls cancel token movement animation.",
-        "hint": "When checked and the GM drags tokens over scene walls, the tokens appear at their destinations instantly (no token movement animations). This setting helps GMs to not reveal map areas not meant to be seen by their players (will not have any effect if the token movement animation is OFF)."
+        "name": "Skip GM Movement Through Walls",
+        "hint": "Skip animations for GM moves across blocking walls or between levels."
       },
       "tokenWarpDefaultTokenAnimationSwitch": {
-        "name": "No token movement animations by default.",
-        "hint": "When checked, the tokens appear at their destinations instantly (no token movement animations)."
+        "name": "Skip Movement Animations by Default",
+        "hint": "Move tokens instantly in scenes where Token Warp is enabled."
       },
       "tokenWarpExcludedScenes": {
-        "name": "Excluded Scenes.",
-        "hint": "Add Scene UUIDs (or IDs) separated by semicolons (;). Token movement animations always ON."
+        "name": "Excluded Scenes",
+        "hint": "Separate scene IDs or UUIDs with semicolons. Exclusions apply only to Token Warp."
       },
       "tokenWarpDefaultTokenAnimation": {
-        "name": "Token movement animation speed.",
-        "hint": "Default is 6. Foundry v10 was using a default of 12."
+        "name": "Token Movement Speed",
+        "hint": "Set the default animation speed in grid spaces per second."
+      },
+      "debug": {
+        "name": "Enable Debugging",
+        "hint": "Log skipped movement animations in this browser’s console."
       }
     }
   }
