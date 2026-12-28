@@ -14,5 +14,23 @@
   "homepage": "https://github.com/p4535992/foundryvtt-vision-toolkit#readme",
   "bugs": {
     "url": "https://github.com/p4535992/foundryvtt-vision-toolkit/issues"
+  },
+  "engines": {
+    "node": ">=24.14.1 <25"
+  },
+  "packageManager": "npm@11.21.3",
+  "scripts": {
+    "format:check": "prettier --check .",
+    "test": "node --test \"tests/*.test.js\"",
+    "check": "npm run format:check && npm test && npm run check:dist",
+    "check:dist": "node build/verify-package.js --directory src",
+    "check:workflows": "node --test tests/workflows.test.js",
+    "release:prepare": "node build/release.js",
+    "release:package": "node build/release.js",
+    "verify:package": "node build/verify-package.js"
+  },
+  "devDependencies": {
+    "prettier": "3.8.3",
+    "yaml": "2.9.1"
   }
 }

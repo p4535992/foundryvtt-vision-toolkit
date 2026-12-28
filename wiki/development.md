@@ -1,6 +1,6 @@
 # Development
 
-Vision Toolkit runs as native JavaScript modules. The current source tree has no bundling step, npm dependencies or automated release workflow.
+Foundry loads the native JavaScript modules in `src/` directly. Node.js and npm are used for project checks and release packaging.
 
 ## Local setup
 
@@ -19,7 +19,10 @@ Vision Toolkit runs as native JavaScript modules. The current source tree has no
 | [src/scripts/settings.js](../src/scripts/settings.js)   | World settings, client settings and GM keybindings                  |
 | [src/scripts/](../src/scripts/)                         | Vision and movement helpers, the hatching filter and logger         |
 | [src/lang/](../src/lang/)                               | English, German and Italian translations                            |
-| [package.json](../package.json)                         | Private JavaScript package metadata                                 |
+| [package.json](../package.json)                         | Pinned npm version, development dependencies and check commands     |
+| [build/](../build/)                                     | Module validation, ZIP creation and release publication             |
+| [tests/](../tests/)                                     | Source, workflow, archive and publication tests                     |
+| [GitHub Actions](../.github/workflows/)                 | Manual checks and release publication                               |
 | [wiki/](README.md)                                      | Versioned user and development guides                               |
 
 See [runtime behavior](runtime.md) for role checks, visibility filters and movement decisions.
@@ -36,13 +39,40 @@ Use UTF-8 and LF line endings. The [editor settings](../.editorconfig) and [Pret
 
 Write the [project README](../README.md) for GMs and players. Keep the summary, controls, compatibility, installation, support, credits and license information there. Keep setup, source layout, filename conventions, verification and release procedures in this guide or its linked pages. Write guides and release notes in English.
 
+## Automated checks
+
+Use the Node.js version in [`.nvmrc`](../.nvmrc) and the npm version in the `packageManager` field of [package.json](../package.json). Run these commands from the repository root.
+
+```sh
+npm ci
+npm run check
+```
+
+[Check](../.github/workflows/check.yml) runs the same commands when you select **Actions → Check → Run workflow**. The checks cover formatting, module identity, JavaScript, translations, workflows, release packaging and simulated GitHub publication. Use `npm run check:workflows` for the workflow tests alone. Follow the [Foundry verification guide](verification.md) for gameplay checks.
+
 ## Versions and releases
 
 Keep `id`, `title` and `version` in the manifest consistent with `MODULE_ID`, `MODULE_TITLE` and `MODULE_VERSION`. The package name and version match the manifest ID and version. Keep the package license reference pointed at [LICENSE](../LICENSE).
 
 Record work under `## [Unreleased]` in the [changelog](../CHANGELOG.md). At release time, move the notes under a dated heading such as `## [14.0.0] - 2026-12-28` and keep the empty Unreleased heading. Use the version without a leading `v` as the release tag. Keep the Foundry 12 release links separate.
 
-1. Copy the contents of `src/` into a fresh staging directory. Add `CHANGELOG.md`, `LICENSE`, `LICENSES/GPL-3.0.txt` and [the third-party notices](../THIRD_PARTY_NOTICES.md) under `assets/docs/`, preserving the relative paths.
-2. Package the staged directory with `packageExistingDirectory` from the [JavaScript template’s release helper](https://github.com/p4535992/foundryvtt-module-template/blob/1292b7d9f6fead06de96a2bff86fb58a23d70830/build/release.js). Pass this repository’s root as `projectRoot`, the staged directory as `moduleDirectory`, `artifacts/` as `artifactDirectory`, the version as `tag` and `p4535992/foundryvtt-vision-toolkit` as `repository`.
-3. Check that `artifacts/module.json` matches `vision-toolkit/module.json` inside `artifacts/module.zip` byte for byte. Only the generated manifests have release URLs. Stable builds use the latest stable manifest for updates and the exact tag for the ZIP.
-4. Test the ZIP in Foundry before publishing. Attach `module.json` and `module.zip` to the release. The other generated files are for verification and release notes.
+### Prepare and verify a local package
+
+After running the checks, substitute the desired version in both commands.
+
+```sh
+npm run release:package -- --tag 14.0.0 --repository p4535992/foundryvtt-vision-toolkit
+npm run verify:package -- --artifacts artifacts --tag 14.0.0 --repository p4535992/foundryvtt-vision-toolkit
+```
+
+The [packager](../build/release.js) reads `src/` directly and adds the changelog, license, GPLv3 text and [third-party notices](../THIRD_PARTY_NOTICES.md) under `vision-toolkit/assets/docs/`. It writes two installable files and two Markdown sections to `artifacts/`. The standalone `module.json` must match the one inside `module.zip` byte for byte. Test the ZIP in Foundry before publication.
+
+### Publish on GitHub
+
+1. Open **Actions → Create Release → Run workflow** and select `main` after the tested code and dated changelog entry have landed there.
+2. Select `stable` for a version such as `14.0.0` or `prerelease` for a version such as `14.0.1-rc.1`. Enter the exact version without a leading `v`.
+3. Run the workflow to publish. [Create Release](../.github/workflows/release.yml) checks the selected commit, builds and verifies the archive, then publishes the tag, release notes, `module.json` and `module.zip`. A regular push leaves both workflows idle.
+
+Stable releases follow the latest stable manifest. Prereleases use their own tag for updates. Both download the ZIP from the exact selected tag. Publication rejects a tag pointing at another commit or a version that is already published.
+
+The release tools and tests are adapted from the [Foundry VTT JavaScript template](https://github.com/p4535992/foundryvtt-module-template/tree/1292b7d9f6fead06de96a2bff86fb58a23d70830). See the [template credits](../THIRD_PARTY_NOTICES.md#development-template).
