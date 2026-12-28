@@ -4,7 +4,8 @@ import { registerGmVision, refreshGmVision, toggleGmVision, previewGmVision } fr
 import { registerIgnoreVision, toggleIgnoreVision, previewToken } from "./scripts/ignore-vision-helpers.js";
 import { registerHiddenSources } from "./scripts/hidden-token-can-see-and-light-helpers.js";
 import { registerObservableTokens } from "./scripts/reveal-observable-tokens-helpers.js";
-import { holdInstant, onPreMoveToken } from "./scripts/token-movement.js";
+import { registerIndicators } from "./scripts/movement-indicators.js";
+import { holdInstant, onPreMoveToken, endDrag } from "./scripts/token-movement.js";
 import { startTransfer } from "./scripts/token-transfer.js";
 import { addGmTools } from "./scripts/gm-panel.js";
 
@@ -15,6 +16,7 @@ function preview(active) {
 }
 
 function releaseKeys() {
+  endDrag();
   holdInstant(false);
   preview(false);
 }
@@ -41,7 +43,10 @@ Hooks.once("setup", () => {
   registerGmVision();
   registerObservableTokens();
   registerHiddenSources();
-  if (game.user.isGM) Hooks.on("getSceneControlButtons", addGmTools);
+  if (game.user.isGM) {
+    registerIndicators();
+    Hooks.on("getSceneControlButtons", addGmTools);
+  }
   window.addEventListener("blur", releaseKeys);
   Hooks.on("canvasTearDown", releaseKeys);
   Hooks.on("preMoveToken", onPreMoveToken);

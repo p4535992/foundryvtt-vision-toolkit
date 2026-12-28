@@ -1,5 +1,6 @@
 import { MODULE_ID } from "./constants.js";
 import { setting } from "./settings.js";
+import { beginDrag, endDrag } from "./token-movement.js";
 
 let ignoreVision = false;
 let dragging = false;
@@ -58,6 +59,7 @@ function addControl(controls) {
 // A cancelled waypoint is still a drag. Only finalization ends the override.
 function startDrag(wrapped, event) {
   const result = wrapped(event);
+  beginDrag(event.interactionData.clones);
   if (setting("disableVisionOnDragAsGM") && canvas.tokens.controlled.some((token) => token.hasSight)) {
     dragging = true;
     refresh();
@@ -69,6 +71,7 @@ function finishDrag(wrapped, event) {
   try {
     return wrapped(event);
   } finally {
+    endDrag();
     if (dragging) {
       dragging = false;
       refresh();

@@ -92,6 +92,10 @@
       "wallMode": {
         "name": "Salta animazione attraverso muri e livelli",
         "hint": "Tutti include le scene escluse. Solo GM richiede Token Warp nella scena. Il comando Trasferisci token è sempre istantaneo."
+      },
+      "indicators": {
+        "name": "Indicatori di movimento",
+        "hint": "Solo per te. Anelli e icone evidenziano spostamenti speciali e trasferimenti bloccati."
       }
     },
     "walls": {
@@ -124,6 +128,20 @@
       "failed": "Trasferimento incompleto. Controlla le posizioni dei token.",
       "select": "Seleziona almeno un token.",
       "locked": "Sblocca i token e termina il trascinamento prima di procedere."
+    },
+    "indicator": {
+      "enabled": "Mostra gli indicatori",
+      "animate": "Impulso all’arrivo",
+      "opacity": "Intensità",
+      "duration": "Durata",
+      "reset": "Ripristina valori predefiniti",
+      "level": "Cambio di livello",
+      "instant": "Istantaneo",
+      "wall": "Passaggio attraverso un muro",
+      "blocked": "Bloccato",
+      "arrival": "Arrivo",
+      "bounds": "Fuori mappa",
+      "route": "{from} → {to} · {elevation} {units}"
     }
   }
 }

@@ -17,7 +17,7 @@
 
 Vision Toolkit lets a GM move tokens without losing sight of the map. You can brighten a dark scene, see which tokens are outside the party’s view and skip movement animations that would reveal rooms behind walls.
 
-**Development version 14.0.0-dev.2** · Foundry VTT 14 · D&D 5e 6.1.2 or later · [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) required
+**Development version 14.0.0-dev.3** · Foundry VTT 14 · D&D 5e 6.1.2 or later · [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) required
 
 [Settings guide](wiki/configuration.md) · [Documentation](wiki/README.md) · [Changelog](CHANGELOG.md)
 
@@ -32,6 +32,8 @@ Open **Vision Toolkit** in the token controls. Adjust brightness and fog transpa
 3. Players see normally at the destination. The transfer skips intermediate positions and leaves previously explored fog intact.
 
 For a regular move, hold **J** to skip its animation where Token Warp is enabled. **Q** remains available for Foundry’s elevation controls.
+
+With **Pick a point**, a translucent preview shows where each token will land. Only the GM making the move sees the preview. Purple stairs show the destination level and height. A red lock means the transfer is blocked. A green check confirms arrival. Customize these cues in **Vision Toolkit → [Movement indicators](wiki/configuration.md#movement-indicators)**.
 
 ### Quick reference
 

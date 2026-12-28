@@ -27,6 +27,8 @@ Both upstream modules declare support starting at Foundry 13. This implementatio
 
 Foundry evaluates sight at the destination. There is no need to reset fog, write its texture, hide the token or change player ownership. A transfer is separate from the Token Warp animation preferences.
 
+[Movement indicators](../src/scripts/movement-indicators.js) draw local HTML over the canvas. The preview and the final displacement use the same snapped positions, group bounds and elevation calculation. The preview image creates no scene entity or source. The token texture, tint and selection border remain untouched. The GM receives a check for each successful transfer result. For regular moves with skipped animation, the module matches the local decision to the accepted movement by token and movement ID.
+
 ## Movement
 
 The old Token Warp handler ran on every token update, read undefined variables and could initiate another update from the first one. [Movement handling](../src/scripts/token-movement.js) now runs on the initiating client through [preMoveToken](https://foundryvtt.com/api/v14/functions/hookEvents.preMoveToken.html). It reads the completed part of the movement path, leaving pending steps, coordinates and destination validation to Foundry.

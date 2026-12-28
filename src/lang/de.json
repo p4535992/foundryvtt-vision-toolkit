@@ -92,6 +92,10 @@
       "wallMode": {
         "name": "Animation durch Wände und zwischen Ebenen überspringen",
         "hint": "Alle gilt auch in ausgeschlossenen Szenen. Nur Spielleitung benötigt Token Warp in der Szene. Versetzen erfolgt immer sofort."
+      },
+      "indicators": {
+        "name": "Bewegungsanzeigen",
+        "hint": "Nur du siehst die Ringe und Symbole für besondere Bewegungen und blockierte Transfers."
       }
     },
     "walls": {
@@ -124,6 +128,20 @@
       "failed": "Versetzung unvollständig. Positionen prüfen.",
       "select": "Mindestens eine Figur auswählen.",
       "locked": "Zuerst Figuren entsperren und Ziehen beenden."
+    },
+    "indicator": {
+      "enabled": "Anzeigen einblenden",
+      "animate": "Impuls bei Ankunft",
+      "opacity": "Intensität",
+      "duration": "Dauer",
+      "reset": "Standardwerte wiederherstellen",
+      "level": "Ebenenwechsel",
+      "instant": "Sofortbewegung",
+      "wall": "Wanddurchquerung",
+      "blocked": "Blockiert",
+      "arrival": "Ankunft",
+      "bounds": "Außerhalb der Karte",
+      "route": "{from} → {to} · {elevation} {units}"
     }
   }
 }

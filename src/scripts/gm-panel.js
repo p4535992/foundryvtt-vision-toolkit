@@ -1,5 +1,5 @@
 import { MODULE_ID } from "./constants.js";
-import { setting } from "./settings.js";
+import { indicatorDefaults, indicatorOptions, setting } from "./settings.js";
 import { isIgnoring, toggleIgnoreVision } from "./ignore-vision-helpers.js";
 import { isExcluded } from "./token-movement.js";
 import { startTransfer } from "./token-transfer.js";
@@ -29,13 +29,45 @@ function range(key) {
     <output>${setting(key)}%</output></label>`;
 }
 
+function indicatorFields(options) {
+  const title = (key) => text("indicator." + key);
+  const checkbox = (key) =>
+    `<label><input type="checkbox" name="${key}" ${options[key] ? "checked" : ""}>${title(key)}</label>`;
+  const slider = (key, min, max, step, unit) => `<label>${title(key)}
+    <input type="range" name="${key}" min="${min}" max="${max}" step="${step}" value="${options[key]}" data-unit="${unit}">
+    <output>${options[key]}${unit}</output></label>`;
+  const colors = ["level", "instant", "wall", "blocked", "arrival"].map(
+    (key) => `<label><input type="color" name="${key}" value="${options[key]}">${title(key)}</label>`,
+  );
+  return `<p class="hint">${text("setting.indicators.hint")}</p>
+    <div class="vt-colors">${checkbox("enabled")}${checkbox("animate")}</div>
+    ${slider("opacity", 20, 100, 5, "%")}
+    ${slider("duration", 300, 3000, 100, " ms")}
+    <div class="vt-colors">${colors.join("")}
+      <button type="button" class="vt-reset">${title("reset")}</button>
+    </div>`;
+}
+
 function renderPanel(_event, dialog) {
   const form = dialog.element.querySelector("form");
+  const options = form.querySelector(".vt-options");
+  form.querySelector("details").addEventListener("toggle", () => dialog.setPosition({ height: "auto" }));
+  options.addEventListener("click", (event) => {
+    if (!event.target.closest(".vt-reset")) return;
+    event.preventDefault();
+    event.stopPropagation();
+    options.innerHTML = indicatorFields(indicatorDefaults);
+    game.settings.set(MODULE_ID, "indicators", { ...indicatorDefaults });
+  });
   form.addEventListener("input", ({ target }) => {
-    if (target.type === "range") target.nextElementSibling.value = target.value + "%";
+    if (target.type === "range") target.nextElementSibling.value = target.value + (target.dataset.unit ?? "%");
   });
   form.addEventListener("change", ({ target }) => {
-    if (target.name === "ignoreVision") {
+    if (options.contains(target)) {
+      const value =
+        target.type === "checkbox" ? target.checked : target.type === "range" ? target.valueAsNumber : target.value;
+      game.settings.set(MODULE_ID, "indicators", { ...indicatorOptions(), [target.name]: value });
+    } else if (target.name === "ignoreVision") {
       if (target.checked !== isIgnoring()) toggleIgnoreVision();
     } else if (target.name === "activeGmVision") {
       game.settings.set(MODULE_ID, target.name, target.checked);
@@ -64,7 +96,10 @@ async function openPanel() {
     <p>${text("keybinding.instant.name")} <kbd>${binding("instant")}</kbd></p>
     <p>${text("setting.wallMode.name")} · ${text("walls." + setting("wallMode"))}</p>
     <p class="hint">${text(!setting("tokenWarpEnable") ? "panel.off" : isExcluded(canvas.scene) ? "panel.excluded" : "panel.on")}</p>
-  </fieldset>`;
+  </fieldset>
+  <details><summary>${text("setting.indicators.name")}</summary>
+    <div class="vt-options">${indicatorFields(indicatorOptions())}</div>
+  </details>`;
   const result = await foundry.applications.api.DialogV2.wait({
     id: "vision-toolkit-panel",
     position: { width: 540 },

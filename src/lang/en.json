@@ -92,6 +92,10 @@
       "wallMode": {
         "name": "Skip animation across walls and levels",
         "hint": "All users also covers excluded scenes. GM only requires Token Warp in the scene. The GM transfer command always moves instantly."
+      },
+      "indicators": {
+        "name": "Movement indicators",
+        "hint": "Only you see the rings and icons for special moves and blocked transfers."
       }
     },
     "walls": {
@@ -124,6 +128,20 @@
       "failed": "Transfer incomplete. Check the token positions.",
       "select": "Select at least one token.",
       "locked": "Unlock the tokens and finish dragging first."
+    },
+    "indicator": {
+      "enabled": "Show indicators",
+      "animate": "Pulse on arrival",
+      "opacity": "Intensity",
+      "duration": "Duration",
+      "reset": "Restore defaults",
+      "level": "Level change",
+      "instant": "Instant move",
+      "wall": "Wall crossing",
+      "blocked": "Blocked",
+      "arrival": "Arrival",
+      "bounds": "Outside map",
+      "route": "{from} → {to} · {elevation} {units}"
     }
   }
 }

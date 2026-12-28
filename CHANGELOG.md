@@ -8,6 +8,7 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dates f
 
 - Support Foundry 14 scene controls, token visibility, canvas filters and movement paths.
 - Add GM transfers within and between scene levels. Keep coordinates or pick a point while preserving group offsets.
+- Preview the destination of each selected token and show GM-only indicators for level changes, instant moves, wall crossings, blocked transfers and confirmed arrivals.
 - Add a GM panel with local brightness, fog transparency, temporary token sight and a scene picker for Token Warp exclusions.
 - Add Italian translations and complete German translations for settings and keybindings.
 

@@ -32,6 +32,13 @@ Use a [test world](development.md#local-setup) with a GM and a player connected 
 4. Return with **Keep coordinates** and verify that the original exploration is preserved. Transfer a group with different heights and verify relative offsets.
 5. Turn on both GM view toggles in the panel. Change the two sliders. Hold **V**, then release. Verify that only the GM view changes, including when leaving the browser window.
 
+## GM movement indicators
+
+1. While picking a point, compare the token previews with the final positions and elevations. Pan and zoom. Check that the player sees no indicator and gains no sight during placement. Press **Esc** on a second transfer and verify that the previews disappear.
+2. Try a locked token and a group extending past the map edge. Look for red locks. Verify that neither action moves a token or produces an arrival check.
+3. Hold and release **J** during a drag. Check the bolt, cancel the drag and verify cleanup. Compare a permitted wall crossing with a normal animated move. Only the former should show a dashed ring when the wall rule is the reason for skipping animation.
+4. Change the colors, intensity and duration. Disable the pulse, then all indicators. Verify that movement still works. Restore defaults and check the one-second arrival cue.
+
 ## Movement checks
 
 Observe the update operation in [preMoveToken](https://foundryvtt.com/api/v14/functions/hookEvents.preMoveToken.html) after Vision Toolkit has run. Check the destination on both clients after each move.

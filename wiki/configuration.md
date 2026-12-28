@@ -1,6 +1,6 @@
 # Configuration
 
-Open **Configure Settings → Vision Toolkit** as a GM. The feature settings apply to the world. GM Vision mode, brightness, fog transparency and debug logging are local to each client. Vision settings update the current scene. Movement settings apply to the next move.
+Open **Configure Settings → Vision Toolkit** as a GM. The feature settings apply to the world. GM Vision mode, brightness, fog transparency, movement indicators and debug logging are local to each client. Vision settings update the current scene. Movement settings apply to the next move.
 
 ## GM controls
 
@@ -20,6 +20,22 @@ Select one or more unlocked tokens. Press **Shift+J** or use **Transfer tokens**
 - **Pick a point** switches the GM view to the chosen level. Click to place the first selected token there. Other selected tokens keep their offsets. **Esc** cancels before placement.
 
 The transfer preserves height relative to the source level’s base as far as the destination allows. It skips movement animation, ruler and wall constraints even in excluded scenes. It does not expose a path between the endpoints. Normal token sight and light apply at arrival. A hidden token still follows the hidden-source options below.
+
+### Movement indicators
+
+Open **Vision Toolkit → Movement indicators** in the token toolbar. Indicators are on by default for the GM making the move. Ordinary animated moves stay unmarked.
+
+| Default signal             | Meaning                                                                                                            |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Purple stairs              | The token changes levels. The label shows both levels and the destination elevation in scene units.                |
+| Cyan bolt                  | The transfer stays on the current level or the GM is skipping animation with **J** or a movement setting.          |
+| Amber wall and dashed ring | Foundry accepted a crossing and the wall rule skipped its animation. The indicator grants no movement permissions. |
+| Red lock and dotted ring   | A token is locked or busy, the group would leave the map or the transfer failed.                                   |
+| Green check                | Foundry confirmed a special move. The ring pulses once.                                                            |
+
+With **Pick a point**, move the pointer over the map to preview the snapped position of the whole group. If a red lock appears near an edge, move the pointer farther inside the map before clicking. **Esc** clears the preview and returns to the previous level.
+
+Use the color swatches, **Intensity** (20–100%) and **Duration** (300–3000 ms, initially 1000 ms) to adjust the indicators. Duration applies to the feedback after an action. Turn off **Pulse on arrival** for a static check or **Show indicators** to hide all cues including placement previews. The pulse also respects the browser’s reduced motion preference. **Restore defaults** resets these controls only.
 
 ## Vision
 

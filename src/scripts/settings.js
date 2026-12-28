@@ -1,5 +1,32 @@
 import { MODULE_ID } from "./constants.js";
 
+export const indicatorDefaults = {
+  enabled: true,
+  animate: true,
+  opacity: 100,
+  duration: 1000,
+  level: "#c8a9ff",
+  instant: "#5cd9f1",
+  wall: "#ffca70",
+  blocked: "#ff9089",
+  arrival: "#82efad",
+};
+
+export function indicatorOptions() {
+  const values = setting("indicators");
+  const options = { ...indicatorDefaults };
+  for (const [key, fallback] of Object.entries(indicatorDefaults)) {
+    const value = values?.[key];
+    if (typeof value !== typeof fallback) continue;
+    if (typeof value === "string" && !/^#[a-f0-9]{6}$/i.test(value)) continue;
+    if (typeof value === "number" && !Number.isFinite(value)) continue;
+    options[key] = value;
+  }
+  options.opacity = Math.min(100, Math.max(20, options.opacity));
+  options.duration = Math.min(3000, Math.max(300, options.duration));
+  return options;
+}
+
 export function setting(key) {
   return game.settings.get(MODULE_ID, key);
 }
@@ -66,6 +93,7 @@ export function registerSettings(refreshGmVision) {
   register("tokenWarpDefaultTokenAnimationSwitch", false);
   register("tokenWarpExcludedScenes", "", { type: String, config: false });
   register("tokenWarpDefaultTokenAnimation", 6, { type: Number, range: { min: 1, max: 20, step: 1 } });
+  register("indicators", indicatorDefaults, { scope: "client", config: false, type: Object });
   register("debug", false, { scope: "client" });
 }
 
