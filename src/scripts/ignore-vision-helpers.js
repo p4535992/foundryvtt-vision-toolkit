@@ -1,6 +1,7 @@
 import { MODULE_ID } from "./constants.js";
 import { setting } from "./settings.js";
 import { beginDrag, endDrag } from "./token-movement.js";
+import { perspective } from "./perspective-visibility.js";
 
 let ignoreVision = false;
 let dragging = false;
@@ -89,7 +90,7 @@ export function registerIgnoreVision() {
   libWrapper.register(
     MODULE_ID,
     "CONFIG.Canvas.groups.visibility.groupClass.prototype.tokenVision",
-    (wrapped) => wrapped() && (preview || (!ignoreVision && !dragging)),
+    (wrapped) => wrapped() && (!!perspective || preview || (!ignoreVision && !dragging)),
     "WRAPPER",
   );
   libWrapper.register(MODULE_ID, "CONFIG.Token.objectClass.prototype._initializeDragLeft", startDrag, "WRAPPER");

@@ -3,6 +3,7 @@ import { indicatorDefaults, indicatorOptions, setting } from "./settings.js";
 import { isIgnoring, toggleIgnoreVision } from "./ignore-vision-helpers.js";
 import { isExcluded } from "./token-movement.js";
 import { startTransfer } from "./token-transfer.js";
+import { startPerspective } from "./player-perspective.js";
 
 function text(key) {
   return game.i18n.localize(`${MODULE_ID}.${key}`);
@@ -50,6 +51,11 @@ function indicatorFields(options) {
 
 function renderPanel(_event, dialog) {
   const form = dialog.element.querySelector("form");
+  form.querySelector(".vt-perspective").addEventListener("click", async (event) => {
+    event.stopPropagation();
+    await dialog.close();
+    startPerspective();
+  });
   const options = form.querySelector(".vt-options");
   form.querySelector("details").addEventListener("toggle", () => dialog.setPosition({ height: "auto" }));
   options.addEventListener("click", (event) => {
@@ -90,6 +96,8 @@ async function openPanel() {
     }
     ${toggle("ignoreVision", isIgnoring(), text("toggle"), "toggleVision")}
     <p class="hint">${text("panel.compare")} <kbd>${binding("preview")}</kbd></p>
+    <button type="button" class="vt-perspective"><i class="fa-solid fa-user-group"></i>
+      ${text("perspective.title")} <kbd>${binding("perspective")}</kbd></button>
   </fieldset>
   <fieldset><legend>${text("panel.movement")}</legend>
     <p>${text("transfer.title")} <kbd>${binding("transfer")}</kbd></p>
@@ -156,6 +164,12 @@ export function addGmTools(controls) {
   if (!tools) return;
   for (const [name, title, icon, onChange] of [
     ["visionToolkit", "Vision Toolkit", "fa-solid fa-sliders", openPanel],
+    [
+      "visionPerspective",
+      text("perspective.title") + " · " + binding("perspective"),
+      "fa-solid fa-user-group",
+      startPerspective,
+    ],
     ["visionTransfer", text("transfer.title") + " · " + binding("transfer"), "fa-solid fa-stairs", startTransfer],
   ]) {
     tools[name] = { name, title, icon, button: true, order: Object.keys(tools).length + 1, onChange };

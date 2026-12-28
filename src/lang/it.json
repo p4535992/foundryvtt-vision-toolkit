@@ -20,6 +20,10 @@
       "preview": {
         "name": "Anteprima vista token",
         "hint": "Tieni premuto per sospendere le modalità GM integrate e guardare attraverso i token selezionati con vista."
+      },
+      "perspective": {
+        "name": "Prospettiva giocatore",
+        "hint": "Simula la vista di un giocatore o del gruppo sul livello corrente. Esc ripristina la vista del GM."
       }
     },
     "toggle": "Ignora la vista del token",
@@ -142,6 +146,22 @@
       "arrival": "Arrivo",
       "bounds": "Fuori mappa",
       "route": "{from} → {to} · {elevation} {units}"
+    },
+    "perspective": {
+      "title": "Prospettiva giocatore",
+      "group": "Gruppo · tutti i giocatori",
+      "online": "Online",
+      "offline": "Offline",
+      "refresh": "Aggiorna esplorazione",
+      "exit": "Esci",
+      "loading": "Caricamento della mappa…",
+      "saved": "Esplorazione salvata",
+      "shared": "Esplorazione condivisa",
+      "noFog": "Esplorazione disattivata",
+      "noSight": "Nessun token con vista attiva",
+      "empty": "Nessun giocatore disponibile.",
+      "failed": "Impossibile caricare la prospettiva del giocatore. Vista GM ripristinata.",
+      "conflict": "Disattiva Player Perspective per usare la vista integrata."
     }
   }
 }

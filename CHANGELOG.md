@@ -6,6 +6,7 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dates f
 
 ### Added
 
+- Add a read-only player and party perspective for GMs with Shift+V, a player selector and saved fog for the current level. Declare a conflict with Player Perspective.
 - Support Foundry 14 scene controls, token visibility, canvas filters and movement paths.
 - Add GM transfers within and between scene levels. Keep coordinates or pick a point while preserving group offsets.
 - Preview the destination of each selected token and show GM-only indicators for level changes, instant moves, wall crossings, blocked transfers and confirmed arrivals.

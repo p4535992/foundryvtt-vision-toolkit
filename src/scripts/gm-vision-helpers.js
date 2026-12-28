@@ -1,6 +1,7 @@
 import { MODULE_ID } from "./constants.js";
 import { HatchFilter } from "./hatch-filter.js";
 import { setting } from "./settings.js";
+import { perspective, perspectiveTokenVisible } from "./perspective-visibility.js";
 
 let active = false;
 let preview = false;
@@ -24,7 +25,7 @@ export function toggleGmVision() {
 
 export function refreshGmVision() {
   if (!available()) return;
-  active = !preview && setting("enableGmVision") && setting("activeGmVision");
+  active = !preview && !perspective && setting("enableGmVision") && setting("activeGmVision");
   if (!canvas.ready) return;
   canvas.perception.update({ refreshVision: true });
   ui.controls.render();
@@ -43,6 +44,7 @@ function renderControls(_app, element) {
 }
 
 function tokenVisibility(wrapped) {
+  if (perspective) return perspectiveTokenVisible(this);
   const visible = wrapped();
   if (!active || this.isPreview || this.isFilteredOut || this._preview?.previewType === "config") return visible;
   if (!visible && (this._testCulled() || !canvas.effects.visionSources.some((source) => source.active))) return false;
@@ -68,9 +70,10 @@ function extendIlluminationFilter() {
 }
 
 export function registerGmVision() {
+  if (!game.user.isGM) return;
+  libWrapper.register(MODULE_ID, "CONFIG.Token.objectClass.prototype.isVisible", tokenVisibility, "MIXED");
   if (!available()) return;
   refreshGmVision();
-  libWrapper.register(MODULE_ID, "CONFIG.Token.objectClass.prototype.isVisible", tokenVisibility, "WRAPPER");
   extendIlluminationFilter();
 
   Hooks.on("renderSceneControls", renderControls);

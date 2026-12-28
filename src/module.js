@@ -8,6 +8,7 @@ import { registerIndicators } from "./scripts/movement-indicators.js";
 import { holdInstant, onPreMoveToken, endDrag } from "./scripts/token-movement.js";
 import { startTransfer } from "./scripts/token-transfer.js";
 import { addGmTools } from "./scripts/gm-panel.js";
+import { registerPerspective, startPerspective } from "./scripts/player-perspective.js";
 
 function preview(active) {
   if (!game.user.isGM || !previewToken(active)) return false;
@@ -30,6 +31,7 @@ Hooks.once("init", () => {
   registerShortcut("instant", "KeyJ", () => holdInstant(true), { restricted: false, onUp: () => holdInstant(false) });
   registerShortcut("transfer", "KeyJ", startTransfer, { modifiers: [SHIFT] });
   registerShortcut("preview", "KeyV", () => preview(true), { onUp: () => preview(false) });
+  registerShortcut("perspective", "KeyV", startPerspective, { modifiers: [SHIFT] });
 });
 
 Hooks.once("setup", () => {
@@ -45,6 +47,7 @@ Hooks.once("setup", () => {
   registerHiddenSources();
   if (game.user.isGM) {
     registerIndicators();
+    registerPerspective();
     Hooks.on("getSceneControlButtons", addGmTools);
   }
   window.addEventListener("blur", releaseKeys);

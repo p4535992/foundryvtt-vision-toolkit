@@ -20,6 +20,10 @@
       "preview": {
         "name": "Figurensicht prüfen",
         "hint": "Gedrückt halten, um die integrierten Sichtoptionen der Spielleitung vorübergehend auszusetzen."
+      },
+      "perspective": {
+        "name": "Spielersicht",
+        "hint": "Sicht eines Spielers oder der Gruppe auf dieser Ebene anzeigen. Esc stellt die SL-Ansicht wieder her."
       }
     },
     "toggle": "Sicht der Figuren ignorieren",
@@ -142,6 +146,22 @@
       "arrival": "Ankunft",
       "bounds": "Außerhalb der Karte",
       "route": "{from} → {to} · {elevation} {units}"
+    },
+    "perspective": {
+      "title": "Spielersicht",
+      "group": "Gruppe · alle Spieler",
+      "online": "Online",
+      "offline": "Offline",
+      "refresh": "Erkundung aktualisieren",
+      "exit": "Beenden",
+      "loading": "Karte wird geladen…",
+      "saved": "Gespeicherte Erkundung",
+      "shared": "Gemeinsame Erkundung",
+      "noFog": "Erkundung deaktiviert",
+      "noSight": "Kein Token mit aktiver Sicht",
+      "empty": "Keine Spieler verfügbar.",
+      "failed": "Spielersicht konnte nicht geladen werden. Die SL-Ansicht wurde wiederhergestellt.",
+      "conflict": "Deaktiviere Player Perspective für die integrierte Ansicht."
     }
   }
 }

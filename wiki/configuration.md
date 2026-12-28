@@ -12,6 +12,17 @@ Open **Configure Settings → Vision Toolkit** as a GM. The feature settings app
 
 Reassign shortcuts under **Configure Controls → Vision Toolkit**.
 
+### Player perspective
+
+Press **Shift+V**, click **Player perspective** in the token controls or open it from **Vision Toolkit**. If a selected token has a player owner, that player is suggested first. The list includes online and offline players. Change the selection in the banner to compare their views.
+
+- A player’s view combines sight from eligible tokens on the current level, as when the player has no token selected. It respects Observer permissions, hidden token settings and journal access. **V** still previews the selected tokens.
+- **Party · all players** combines sight and exploration for all non-GM users, including offline users. It can reveal information known to just one player. Check an individual view before sharing a map.
+- In scenes with shared fog, everyone uses the combined saved exploration of the players. Current sight still follows the selected user. **Refresh exploration** reloads saved changes. Exploration that another client has yet to save may be missing.
+- Drag to pan and use the wheel to zoom. **Exit** or **Esc** restores the original camera and built-in GM vision settings. A scene or level change closes the preview.
+
+The preview runs on the GM client. It leaves the player’s session and saved fog untouched. The GM’s interface, third-party overlays and a player’s local settings may differ from the player’s actual screen. Disable the standalone **Player Perspective** module before enabling Vision Toolkit. If you use standalone GM Vision, switch off its view override before comparing views.
+
 ### Transfer tokens
 
 Select one or more unlocked tokens. Press **Shift+J** or use **Transfer tokens** (stairs) in the token controls. Choose any available level of the current scene.
@@ -66,7 +77,7 @@ When upgrading, the old general wall setting takes precedence. If it was off, th
 
 ## Other modules
 
-Keep **libWrapper** active. The [manifest](../src/module.json) lists conflicts with Ignore Vision, Ignore Vision Variant, GM Token Drag Visibility v2, No Token Vision Animation, Hidden Tokens Can See too, Don’t reveal my map and Token Warp.
+Keep **libWrapper** active. The [manifest](../src/module.json) lists conflicts with [Player Perspective](https://foundryvtt.com/packages/player-perspective), Ignore Vision, Ignore Vision Variant, GM Token Drag Visibility v2, No Token Vision Animation, Hidden Tokens Can See too, Don’t reveal my map and Token Warp.
 
 Vision Toolkit skips the embedded GM Vision or Reveal Observable Tokens implementation when the corresponding standalone module is active. Choose one implementation of each feature.
 

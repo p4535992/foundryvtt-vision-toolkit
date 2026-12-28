@@ -1,0 +1,69 @@
+#vision-toolkit-perspective {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    cursor: grab;
+    color: #f5f7fa;
+}
+#vision-toolkit-perspective::backdrop {
+    background: transparent;
+}
+#vision-toolkit-perspective.vt-loading {
+    background: #10141c;
+}
+#vision-toolkit-perspective:active {
+    cursor: grabbing;
+}
+#vision-toolkit-perspective section {
+    margin: 14px auto;
+    padding: 9px 14px;
+    max-width: min(94vw, 800px);
+    width: fit-content;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: #10141cf5;
+    border: 1px solid #85d9e8;
+    box-shadow: 0 3px 14px #000b;
+    border-radius: 8px;
+    cursor: default;
+}
+#vision-toolkit-perspective strong {
+    color: #95e8fc;
+}
+#vision-toolkit-perspective small {
+    flex-basis: 100%;
+    text-align: center;
+}
+#vision-toolkit-perspective select,
+#vision-toolkit-perspective button {
+    width: auto;
+    max-width: min(280px, 80vw);
+    color: #f5f7fa;
+    border: 1px solid #728494;
+    border-radius: 4px;
+    background: #202d3b;
+    padding-inline: 10px;
+    height: 32px;
+    cursor: pointer;
+}
+#vision-toolkit-perspective option {
+    color: white;
+    background: #202d3b;
+}
+#vision-toolkit-perspective button:hover {
+    background: #354a5c;
+}
+#vision-toolkit-perspective .vt-exit {
+    border-color: #85d9e8;
+}

@@ -17,13 +17,19 @@
 
 Vision Toolkit lets a GM move tokens without losing sight of the map. You can brighten a dark scene, see which tokens are outside the party’s view and skip movement animations that would reveal rooms behind walls.
 
-**Development version 14.0.0-dev.3** · Foundry VTT 14 · D&D 5e 6.1.2 or later · [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) required
+**Development version 14.0.0-dev.4** · Foundry VTT 14 · D&D 5e 6.1.2 or later · [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) required
 
 [Settings guide](wiki/configuration.md) · [Documentation](wiki/README.md) · [Changelog](CHANGELOG.md)
 
 ## Features
 
 Open **Vision Toolkit** in the token controls. Adjust brightness and fog transparency for your own GM view. Hold **V** with a sighted token selected to compare its view, then release to restore your previous view.
+
+### Preview a player’s map
+
+Press **Shift+V** or choose **Player perspective** in the token toolbar. Select a player or **Party · all players**. The preview combines current sight with saved exploration on the GM’s current scene level. Drag to pan, scroll to zoom and press **Esc** to return to your GM view.
+
+The preview works with offline players. It simulates their permissions and sight with no token selected. Their latest unsaved exploration, camera and personal display settings can differ. See [Player perspective](wiki/configuration.md#player-perspective) for shared fog and module conflicts.
 
 ### Transfer a token between levels
 

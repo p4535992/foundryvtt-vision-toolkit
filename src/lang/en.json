@@ -20,6 +20,10 @@
       "preview": {
         "name": "Preview token sight",
         "hint": "Hold to suspend the built-in GM view overrides for selected sighted tokens."
+      },
+      "perspective": {
+        "name": "Player perspective",
+        "hint": "Preview a player or the whole party on this level. Esc restores the GM view."
       }
     },
     "toggle": "Ignore Token Vision",
@@ -142,6 +146,22 @@
       "arrival": "Arrival",
       "bounds": "Outside map",
       "route": "{from} → {to} · {elevation} {units}"
+    },
+    "perspective": {
+      "title": "Player perspective",
+      "group": "Party · all players",
+      "online": "Online",
+      "offline": "Offline",
+      "refresh": "Refresh exploration",
+      "exit": "Exit",
+      "loading": "Loading map…",
+      "saved": "Saved exploration",
+      "shared": "Shared exploration",
+      "noFog": "Exploration disabled",
+      "noSight": "No token with active sight",
+      "empty": "No players available.",
+      "failed": "Could not load player perspective. Your GM view has been restored.",
+      "conflict": "Disable Player Perspective to use the built-in view."
     }
   }
 }

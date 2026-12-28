@@ -2,7 +2,7 @@
   "id": "vision-toolkit",
   "title": "Vision Toolkit",
   "description": "Control token vision, fog of war, hidden light sources and movement animations in Foundry VTT.",
-  "version": "14.0.0-dev.3",
+  "version": "14.0.0-dev.4",
   "compatibility": {
     "minimum": "14",
     "verified": "14",
@@ -18,7 +18,7 @@
   "type": "module",
   "esmodules": ["module.js"],
   "scripts": [],
-  "styles": ["styles/indicators.css"],
+  "styles": ["styles/indicators.css", "styles/player-perspective.css"],
   "languages": [
     {
       "lang": "en",
@@ -58,6 +58,10 @@
       }
     ],
     "conflicts": [
+      {
+        "id": "player-perspective",
+        "reason": "Both modules override player vision and fog of war on the GM canvas."
+      },
       {
         "id": "ignore-vision",
         "reason": "Vision Toolkit already provides this feature."

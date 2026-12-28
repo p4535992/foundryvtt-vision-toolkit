@@ -1,6 +1,6 @@
 # Vision and movement in Foundry 14
 
-Vision Toolkit 14 targets Foundry 14. The last published Foundry 12 build is [2.1.13](https://github.com/p4535992/foundryvtt-vision-toolkit/releases/tag/2.1.13). Existing worlds keep the `vision-toolkit` namespace and all 14 original setting keys. The new wall selector derives its initial value from the two previous wall settings. Brightness and fog transparency are local preferences. English, German and Italian cover all five shortcuts.
+Vision Toolkit 14 targets Foundry 14. The last published Foundry 12 build is [2.1.13](https://github.com/p4535992/foundryvtt-vision-toolkit/releases/tag/2.1.13). Existing worlds keep the `vision-toolkit` namespace and all 14 original setting keys. The new wall selector derives its initial value from the two previous wall settings. Brightness and fog transparency are local preferences. English, German and Italian cover all six shortcuts.
 
 ## Comparison with the upstream modules
 
@@ -20,6 +20,12 @@ Both upstream modules declare support starting at Foundry 13. This implementatio
 - [Ignore Token Vision](../src/scripts/ignore-vision-helpers.js) uses separate flags for the GM toggle and a drag. Completing or cancelling a drag clears only the temporary flag. This preserves manual overrides and leaves scene token vision unchanged.
 - [Reveal Observable Tokens](../src/scripts/reveal-observable-tokens-helpers.js) first asks Foundry whether the token is visible. An extra reveal requires an actor with at least Observer permission. Hidden tokens, previews, filtered tokens and tokens culled on other levels stay excluded.
 - [Hidden sources](../src/scripts/hidden-token-can-see-and-light-helpers.js) make sight and positive light independent. A player needs ownership or control for hidden sight. Changing either setting re-evaluates hidden tokens so an existing source can also be removed.
+
+## Player perspective
+
+The [GM selector](../src/scripts/player-perspective.js) keeps the current account and level. [Visibility checks](../src/scripts/perspective-visibility.js) use the selected users’ permissions and prevent the GM fallback to unrestricted sight when no source is active. The module suspends its GM Vision and Ignore Token Vision overrides for the preview.
+
+The [fog overlay](../src/scripts/perspective-fog.js) reads [FogExploration.load](https://foundryvtt.com/api/v14/classes/foundry.documents.FogExploration.html#load) for the viewed level. A local mask combines the saved player images when needed. The GM’s exploration sprite stays separate. The module suppresses preview commits and releases the temporary texture on exit. Changing the selection cancels pending loads.
 
 ## Transfers
 

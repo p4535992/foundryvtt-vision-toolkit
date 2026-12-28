@@ -24,6 +24,13 @@ Use a [test world](development.md#local-setup) with a GM and a player connected 
 5. Select **Enable Reveal Observable Tokens**. Grant Observer permission on the actor behind the wall, then remove it. Compare the result with a token hidden by the GM.
 6. Hide a player-owned token with sight and a light source. Toggle the two hidden-token settings separately. Check sight on the owner’s client and light on both clients. Switch both off again while the token is hidden and check that the sources disappear.
 
+## Player perspective
+
+1. Give a player ownership of one sighted actor and Observer access to another. Place a visible NPC, a hidden NPC and an NPC outside both vision ranges. Leave one explored area outside current sight. Save exploration on the player client.
+2. With no player token selected, compare the player’s map to **Shift+V** on the GM client. Verify visible tokens, saved fog and notes with different journal permissions. Repeat with the GM’s own vision overrides enabled.
+3. Switch between a player with no sight, an offline player and the party. Verify that only players contribute to the combined exploration. Test individual, shared and disabled fog. Refresh the saved view.
+4. Try dragging and using arrow keys. Confirm the original token positions. Check **Esc**, the exit button, rapid changes and changing levels. Verify the GM’s selection and vision settings and compare saved fog for both users before and after the preview.
+
 ## Level transfers and fog
 
 1. Set up three scene levels with individual fog exploration. Give a player a token with short sight. Record explored points at the origin and in the unvisited corridor beyond sight range.
