@@ -1,9 +1,20 @@
-/dist
-/package-lock.json
-/.pnp.js
-/.yarn/
-/.vscode/
-/.idea
-.vite-cache/**
-**/*.md
-/src/packs
+# Generated files and local configuration.
+node_modules/
+.generated/
+package-lock.json
+dist/
+/package/
+artifacts/
+.release-stage/
+.vite-cache/
+coverage/
+.test-tmp/
+foundryconfig.json
+/foundry.js
+.env
+.env.*
+.vscode/
+.idea/
+
+# Keep the original text of third-party licenses.
+LICENSES/

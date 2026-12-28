@@ -1,44 +1,31 @@
 ---
 name: Bug report
-about: Create a report to help us improve
-title: "[BUG]"
+about: Report a problem with Vision Toolkit
+title: "[BUG] "
 labels: bug
-assignees: ''
-
+assignees: ""
 ---
 
-**Module Version:** v0.0.0
+### Describe the bug
 
-**Before open any issue**
+What did the GM or player see? Include a screenshot if it helps.
 
-1) Enable the module setting _"Enable debugging"_
-2) Click F12 go to the _console_ tab 
-3) make the test you want and replicate the error
-4) Go to the tab console open on point 2) and just right click and click 'Save as' and 'Save' or send a screenshot of the exception on the console.
-5) Attach the text file on the github issue with all the logs related tot he module, or send a screenshot of the messages on the console.
+### Context
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+- Foundry VTT build and game system version
+- Vision Toolkit and libWrapper versions
+- Browser and hosting environment
+- User role, actor permissions and relevant scene, token and module settings
+- Other active modules, especially those that affect vision or movement
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
+### To reproduce
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+List the steps starting from a fresh scene. Can you reproduce the issue with only Vision Toolkit and libWrapper enabled?
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+### Expected behavior
 
-**Browser:**
- - 
+Describe what you expected to see.
 
-**Foundry Version:** 
+### Console output
 
-**Game System:** 
-
-**Additional context**
-Add any other context (like other modules installed) about the problem here.
+Enable **Configure Settings → Vision Toolkit → Enable debugging**. Open the browser console with **F12**, reproduce the problem and paste any relevant errors. Remove private information before sharing logs.

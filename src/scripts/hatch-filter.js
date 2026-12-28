@@ -1,6 +1,6 @@
 export class HatchFilter extends AbstractBaseFilter {
-    /** @override */
-    static vertexShader = `\
+  /** @override */
+  static vertexShader = `\
         attribute vec2 aVertexPosition;
 
         uniform vec4 inputSize;
@@ -21,8 +21,8 @@ export class HatchFilter extends AbstractBaseFilter {
         }
     `;
 
-    /** @override */
-    static fragmentShader = `\
+  /** @override */
+  static fragmentShader = `\
         varying vec2 vTextureCoord;
         varying float vOffset;
 
@@ -39,21 +39,21 @@ export class HatchFilter extends AbstractBaseFilter {
         }
     `;
 
-    /** @override */
-    static defaultUniforms = {
-        origin: { x: 0, y: 0 },
-        thickness: 1,
-    };
+  /** @override */
+  static defaultUniforms = {
+    origin: { x: 0, y: 0 },
+    thickness: 1,
+  };
 
-    /** @override */
-    apply(filterManager, input, output, clearMode, currentState) {
-        const uniforms = this.uniforms;
-        const worldTransform = currentState.target.worldTransform;
+  /** @override */
+  apply(filterManager, input, output, clearMode, currentState) {
+    const uniforms = this.uniforms;
+    const worldTransform = currentState.target.worldTransform;
 
-        uniforms.origin.x = worldTransform.tx;
-        uniforms.origin.y = worldTransform.ty;
-        uniforms.thickness = (canvas.dimensions.size / 25) * canvas.stage.scale.x;
+    uniforms.origin.x = worldTransform.tx;
+    uniforms.origin.y = worldTransform.ty;
+    uniforms.thickness = (canvas.dimensions.size / 25) * canvas.stage.scale.x;
 
-        super.apply(filterManager, input, output, clearMode, currentState);
-    }
+    super.apply(filterManager, input, output, clearMode, currentState);
+  }
 }

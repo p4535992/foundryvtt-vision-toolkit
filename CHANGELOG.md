@@ -1,33 +1,135 @@
-### 2.1.12-13
+# Changelog
 
-- Little bug fix
+Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dates for historical versions come from the corresponding Git tags.
 
-### 2.1.11
+## [Unreleased]
 
-- Sync GM Vision again
-- Added Reveal Observable Tokens
+### Changed
 
-### 2.1.10
+- License the original Vision Toolkit work under MIT and document the separate terms for third-party contributions.
+- Separate installation and usage from the settings and development guides in the wiki.
+- Move translations to `src/lang/`, use lowercase hyphenated filenames and load JavaScript through explicit relative imports.
+- Align package metadata and module constants with the Foundry manifest.
 
-- Sync GM Vision
+### Removed
 
-### 2.1.9
+- Remove the old Vite and Svelte build, pack utilities, release workflow, Husky hooks and legacy ESLint configuration.
+- Remove unused Foundry 11 backup files and empty placeholders.
 
-- Add debug module settings
+## [2.1.13] - 2024-07-23
 
-### 2.1.5-6-7-8
+### Fixed
 
-- Clean up 2024
+- Read the active GM Vision setting when refreshing scene darkness.
 
-### 2.1.1-2-3-4
+### Changed
 
-- Embedded integration og GM Vision
+- Set the supported Foundry generation to 12.
 
-### 2.1.0
+## [2.1.12] - 2024-06-09
 
-- Update for fvtt11
+### Added
 
-### 0.0.1-2
+- Add Token Warp settings for movement speed, walls and excluded scenes.
 
-- First release
+### Changed
 
+- Adapt vision, light and movement handling for Foundry 12.
+
+## [2.1.11] - 2024-04-09
+
+### Added
+
+- Reveal observable tokens to players with Observer or Owner permission.
+
+### Changed
+
+- Update the embedded GM Vision integration.
+
+## [2.1.10] - 2024-03-31
+
+### Changed
+
+- Update GM Vision to match the upstream module.
+
+## [2.1.9] - 2024-02-25
+
+### Added
+
+- Add a client setting for debug logging.
+
+## [2.1.8] - 2024-02-03
+
+### Changed
+
+- Organize vision and movement helpers into classes and update the GM Vision keybinding labels.
+
+## [2.1.7] - 2024-02-02
+
+### Changed
+
+- Move the Ignore Vision controls and keybinding handler into the feature helper.
+
+## [2.1.6] - 2023-11-02
+
+### Fixed
+
+- Import the module identifier used by Ignore Vision.
+
+## [2.1.5] - 2023-11-02
+
+### Changed
+
+- Rename Ignore Vision Variant to Vision Toolkit and switch the module ID to `vision-toolkit`.
+
+## [2.1.4] - 2023-08-27
+
+### Added
+
+- Add settings for hidden token sight, light emission and movement through walls.
+
+## [2.1.3] - 2023-08-26
+
+### Changed
+
+- Update release links to use version tags without the `v` prefix.
+
+## [2.1.2] - 2023-08-14
+
+### Fixed
+
+- Skip the embedded GM Vision integration when the standalone module is active.
+
+## [2.1.1] - 2023-08-13
+
+### Added
+
+- Integrate GM Vision into the module.
+
+## [2.1.0] - 2023-08-13
+
+### Changed
+
+- Update the module for Foundry 11.
+
+## [2.0.2] - 2023-04-23
+
+### Changed
+
+- Rename the fork to Ignore Vision Variant.
+
+## [2.0.1] - 2023-03-11
+
+### Added
+
+- Add controls for movement animations and hidden token vision and lighting.
+
+## [2.0.0] - 2023-01-08
+
+### Added
+
+- Add a GM option to disable token vision during a drag.
+
+## Earlier releases
+
+The original changelog groups versions 0.0.1 and 0.0.2 as the first release.
