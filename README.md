@@ -17,18 +17,30 @@
 
 Vision Toolkit lets a GM move tokens without losing sight of the map. You can brighten a dark scene, see which tokens are outside the party’s view and skip movement animations that would reveal rooms behind walls.
 
-**Development version 14.0.0-dev.1** · Foundry VTT 14 · D&D 5e 6.1.2 or later · [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) required
+**Development version 14.0.0-dev.2** · Foundry VTT 14 · D&D 5e 6.1.2 or later · [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) required
 
 [Settings guide](wiki/configuration.md) · [Documentation](wiki/README.md) · [Changelog](CHANGELOG.md)
 
 ## Features
+
+Open **Vision Toolkit** in the token controls. Adjust brightness and fog transparency for your own GM view. Hold **V** with a sighted token selected to compare its view, then release to restore your previous view.
+
+### Transfer a token between levels
+
+1. Select one or more unlocked tokens and press **Shift+J** or click **Transfer tokens** in the token controls.
+2. Choose a level in the same scene. Use **Keep coordinates** to move vertically or **Pick a point** to click a destination. Press **Esc** before placing to cancel.
+3. Players see normally at the destination. The transfer skips intermediate positions and leaves previously explored fog intact.
+
+For a regular move, hold **J** to skip its animation where Token Warp is enabled. **Q** remains available for Foundry’s elevation controls.
+
+### Quick reference
 
 | As a GM, I want to…                                  | What to do                                                                                                               |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | See the whole map while moving a sighted token       | Press **Ctrl+I** or select **Ignore Token Vision** in the token controls. Toggle it again to return to the token’s view. |
 | See through fog and brighten the scene               | Press **Ctrl+G** or right-click **Lighting Controls**. A solid light bulb indicates that GM Vision is active.            |
 | Keep the map visible only during a drag              | Enable **Ignore Token Vision While Dragging**. Dropping the token or cancelling the drag restores token vision.          |
-| Move a token through a wall without showing the path | Leave **Skip Animation Through Walls** enabled. You can also disable all GM movement animations.                         |
+| Move a token through a wall without showing the path | Set **Skip animation across walls and levels** to **All users**. You can also disable all GM movement animations.        |
 
 While active, GM Vision marks hidden or otherwise unseen tokens with diagonal stripes.
 

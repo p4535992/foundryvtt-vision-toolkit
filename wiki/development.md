@@ -18,7 +18,7 @@ Vision Toolkit runs as native JavaScript modules. The current source tree has no
 | [src/scripts/constants.js](../src/scripts/constants.js) | Module ID, title, version and base path                             |
 | [src/scripts/settings.js](../src/scripts/settings.js)   | World settings, client settings and GM keybindings                  |
 | [src/scripts/](../src/scripts/)                         | Vision and movement helpers, the hatching filter and logger         |
-| [src/lang/](../src/lang/)                               | English and German translations                                     |
+| [src/lang/](../src/lang/)                               | English, German and Italian translations                            |
 | [package.json](../package.json)                         | Private JavaScript package metadata                                 |
 | [wiki/](README.md)                                      | Versioned user and development guides                               |
 

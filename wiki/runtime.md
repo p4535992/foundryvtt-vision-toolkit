@@ -1,6 +1,6 @@
 # Vision and movement in Foundry 14
 
-Vision Toolkit 14 targets Foundry 14. The last published Foundry 12 build is [2.1.13](https://github.com/p4535992/foundryvtt-vision-toolkit/releases/tag/2.1.13). Existing worlds keep the `vision-toolkit` namespace and the same 14 setting keys. The German translation now covers all settings and both shortcuts.
+Vision Toolkit 14 targets Foundry 14. The last published Foundry 12 build is [2.1.13](https://github.com/p4535992/foundryvtt-vision-toolkit/releases/tag/2.1.13). Existing worlds keep the `vision-toolkit` namespace and all 14 original setting keys. The new wall selector derives its initial value from the two previous wall settings. Brightness and fog transparency are local preferences. English, German and Italian cover all five shortcuts.
 
 ## Comparison with the upstream modules
 
@@ -21,11 +21,17 @@ Both upstream modules declare support starting at Foundry 13. This implementatio
 - [Reveal Observable Tokens](../src/scripts/reveal-observable-tokens-helpers.js) first asks Foundry whether the token is visible. An extra reveal requires an actor with at least Observer permission. Hidden tokens, previews, filtered tokens and tokens culled on other levels stay excluded.
 - [Hidden sources](../src/scripts/hidden-token-can-see-and-light-helpers.js) make sight and positive light independent. A player needs ownership or control for hidden sight. Changing either setting re-evaluates hidden tokens so an existing source can also be removed.
 
+## Transfers
+
+[GM transfers](../src/scripts/token-transfer.js) use [Scene.moveTokens](https://foundryvtt.com/api/v14/classes/foundry.documents.Scene.html#movetokens) with one `displace` destination per token and no animation or ruler. Switching the GM’s viewed level to choose a destination does not move a token. The code checks the scene, level and source positions again before committing. A cross-level transfer preserves height above the source base where possible, then clamps the result to the destination level.
+
+Foundry evaluates sight at the destination. There is no need to reset fog, write its texture, hide the token or change player ownership. A transfer is separate from the Token Warp animation preferences.
+
 ## Movement
 
 The old Token Warp handler ran on every token update, read undefined variables and could initiate another update from the first one. [Movement handling](../src/scripts/token-movement.js) now runs on the initiating client through [preMoveToken](https://foundryvtt.com/api/v14/functions/hookEvents.preMoveToken.html). It reads the completed part of the movement path, leaving pending steps, coordinates and destination validation to Foundry.
 
-The **Q** modifier still skips animation. The old code also read the Elevation Ruler pathfinding shortcut and tried to reconstruct the destination from ruler segments. This version leaves pathfinding and elevation to Foundry and does not bind that third-party shortcut.
+Holding **J** skips animation in eligible scenes. **Q** belongs to Foundry’s [vertical movement controls](https://foundryvtt.com/article/measurement/). The old code also read the Elevation Ruler pathfinding shortcut and tried to reconstruct the destination from ruler segments. This version leaves pathfinding and elevation to Foundry and does not bind that third-party shortcut.
 
 The handler preserves explicit animation suppression. It applies the GM override and the applicable Token Warp settings, then checks each travelled segment for a wall collision or a level change when required. An excluded scene skips Token Warp only. For animated moves, an explicit speed or duration takes precedence over the configured default. A single update operation can cover several tokens, so disabling animation affects that operation.
 

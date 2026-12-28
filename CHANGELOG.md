@@ -7,11 +7,14 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dates f
 ### Added
 
 - Support Foundry 14 scene controls, token visibility, canvas filters and movement paths.
-- Complete German translations for all settings and keybindings.
+- Add GM transfers within and between scene levels. Keep coordinates or pick a point while preserving group offsets.
+- Add a GM panel with local brightness, fog transparency, temporary token sight and a scene picker for Token Warp exclusions.
+- Add Italian translations and complete German translations for settings and keybindings.
 
 ### Changed
 
-- Target Foundry 14 for the development build. Keep the existing module ID, shortcuts and setting keys.
+- Target Foundry 14 and keep the module ID and previous setting keys. Combine the two wall rules into a single choice.
+- Move the instant movement shortcut from Q to a rebindable J. Reserve Shift+J for GM transfers and V for temporary token sight.
 - Align GM Vision and Reveal Observable Tokens with upstream versions 2.0.5 and 2.0.3. Defer to the standalone modules when active.
 - Apply vision changes in the current scene and keep GM drag overrides local to the client.
 - License the original Vision Toolkit work under MIT and document the separate terms for third-party contributions.

@@ -8,6 +8,18 @@
       "activeGmVision": {
         "name": "Toggle GM Vision",
         "hint": "Brighten the scene and reveal fog and tokens on the GM canvas."
+      },
+      "instant": {
+        "name": "Instant movement",
+        "hint": "Hold while moving a token to skip animation in scenes with Token Warp."
+      },
+      "transfer": {
+        "name": "Transfer tokens",
+        "hint": "Move selected tokens to a point or another level of this scene."
+      },
+      "preview": {
+        "name": "Preview token sight",
+        "hint": "Hold to suspend the built-in GM view overrides for selected sighted tokens."
       }
     },
     "toggle": "Ignore Token Vision",
@@ -47,7 +59,7 @@
       },
       "tokenWarpEnable": {
         "name": "Enable Token Warp",
-        "hint": "Use the movement options below. Hold Q when moving to skip the animation."
+        "hint": "Use the instant movement shortcut, speed and animation settings. Manage excluded scenes in the Vision Toolkit token controls."
       },
       "tokenWarpWallsCancelTokenAnimation": {
         "name": "Skip GM Movement Through Walls",
@@ -68,7 +80,50 @@
       "debug": {
         "name": "Enable Debugging",
         "hint": "Log skipped movement animations in this browser’s console."
+      },
+      "brightness": {
+        "name": "Brightness boost",
+        "hint": "Adjust the brightness of your GM view."
+      },
+      "fogReveal": {
+        "name": "Fog transparency",
+        "hint": "Adjust unexplored fog in your GM view."
+      },
+      "wallMode": {
+        "name": "Skip animation across walls and levels",
+        "hint": "All users also covers excluded scenes. GM only requires Token Warp in the scene. The GM transfer command always moves instantly."
       }
+    },
+    "walls": {
+      "all": "All users",
+      "gm": "GM only with Token Warp",
+      "none": "No one"
+    },
+    "panel": {
+      "local": "Your GM view only",
+      "external": "GM Vision is managed by the standalone module.",
+      "disabled": "GM Vision is disabled in world settings.",
+      "compare": "Hold to preview token sight",
+      "movement": "Movement · World rules",
+      "off": "Token Warp is disabled.",
+      "excluded": "This scene is excluded from Token Warp.",
+      "on": "Token Warp is active in this scene.",
+      "scenes": "Excluded scenes",
+      "select": "Select scenes to exclude from Token Warp for all users. Ctrl or Cmd selects multiple scenes."
+    },
+    "transfer": {
+      "title": "Transfer tokens",
+      "level": "Destination level · {count} selected",
+      "hint": "Move directly without exploring the route. Normal sight applies on arrival. Locked tokens cannot be transferred.",
+      "pick": "Pick a point",
+      "keep": "Keep coordinates",
+      "destination": "{level} · Click the destination or press Esc to cancel",
+      "changed": "Scene or token changed. Select again.",
+      "bounds": "The group would leave the map. Choose another point.",
+      "same": "The tokens are already there.",
+      "failed": "Transfer incomplete. Check the token positions.",
+      "select": "Select at least one token.",
+      "locked": "Unlock the tokens and finish dragging first."
     }
   }
 }

@@ -8,6 +8,18 @@
       "activeGmVision": {
         "name": "Spielleitersicht umschalten",
         "hint": "Die Szene aufhellen und Nebel und Figuren für die Spielleitung aufdecken."
+      },
+      "instant": {
+        "name": "Sofort bewegen",
+        "hint": "Beim Bewegen gedrückt halten, um die Animation in Szenen mit Token Warp zu überspringen."
+      },
+      "transfer": {
+        "name": "Figuren versetzen",
+        "hint": "Ausgewählte Figuren an einen Ort oder auf eine andere Ebene dieser Szene versetzen."
+      },
+      "preview": {
+        "name": "Figurensicht prüfen",
+        "hint": "Gedrückt halten, um die integrierten Sichtoptionen der Spielleitung vorübergehend auszusetzen."
       }
     },
     "toggle": "Sicht der Figuren ignorieren",
@@ -47,7 +59,7 @@
       },
       "tokenWarpEnable": {
         "name": "Token Warp aktivieren",
-        "hint": "Die folgenden Optionen verwenden. Beim Bewegen Q gedrückt halten, um die Animation zu überspringen."
+        "hint": "Tastenkürzel, Geschwindigkeit und Animationen verwenden. Szenen über Vision Toolkit in der Figurensteuerung ausschließen."
       },
       "tokenWarpWallsCancelTokenAnimation": {
         "name": "Bewegung der Spielleitung durch Wände",
@@ -68,7 +80,50 @@
       "debug": {
         "name": "Debugging aktivieren",
         "hint": "Übersprungene Animationen in der Browserkonsole protokollieren."
+      },
+      "brightness": {
+        "name": "Aufhellung",
+        "hint": "Helligkeit der eigenen Ansicht anpassen."
+      },
+      "fogReveal": {
+        "name": "Nebeltransparenz",
+        "hint": "Nebel in der eigenen Ansicht einstellen."
+      },
+      "wallMode": {
+        "name": "Animation durch Wände und zwischen Ebenen überspringen",
+        "hint": "Alle gilt auch in ausgeschlossenen Szenen. Nur Spielleitung benötigt Token Warp in der Szene. Versetzen erfolgt immer sofort."
       }
+    },
+    "walls": {
+      "all": "Alle",
+      "gm": "Nur Spielleitung mit Token Warp",
+      "none": "Niemand"
+    },
+    "panel": {
+      "local": "Nur deine Ansicht",
+      "external": "GM Vision wird vom separaten Modul verwaltet.",
+      "disabled": "GM Vision ist in den Welteinstellungen deaktiviert.",
+      "compare": "Für die Figurensicht gedrückt halten",
+      "movement": "Bewegung · Weltregeln",
+      "off": "Token Warp ist deaktiviert.",
+      "excluded": "Diese Szene ist von Token Warp ausgeschlossen.",
+      "on": "Token Warp ist in dieser Szene aktiv.",
+      "scenes": "Ausgeschlossene Szenen",
+      "select": "Szenen für alle von Token Warp ausschließen. Strg oder Cmd für die Mehrfachauswahl."
+    },
+    "transfer": {
+      "title": "Figuren versetzen",
+      "level": "Zielebene · {count} ausgewählt",
+      "hint": "Direkt versetzen, ohne den Weg zu erkunden. Am Ziel gilt die normale Sicht. Gesperrte Figuren können nicht versetzt werden.",
+      "pick": "Ziel wählen",
+      "keep": "Position behalten",
+      "destination": "{level} · Ziel anklicken oder mit Esc abbrechen",
+      "changed": "Szene oder Figur geändert. Erneut auswählen.",
+      "bounds": "Die Gruppe würde die Karte verlassen. Anderes Ziel wählen.",
+      "same": "Die Figuren sind bereits dort.",
+      "failed": "Versetzung unvollständig. Positionen prüfen.",
+      "select": "Mindestens eine Figur auswählen.",
+      "locked": "Zuerst Figuren entsperren und Ziehen beenden."
     }
   }
 }

@@ -1,7 +1,7 @@
 import { setting } from "./settings.js";
 import { debug } from "./logger.js";
 
-function isExcluded(scene) {
+export function isExcluded(scene) {
   return setting("tokenWarpExcludedScenes")
     .split(";")
     .some((entry) => {
@@ -10,16 +10,21 @@ function isExcluded(scene) {
     });
 }
 
+let instantHeld = false;
+
+export function holdInstant(held) {
+  instantHeld = held;
+  return true;
+}
+
 function crossesWall(token, movement) {
+  if (movement.passed.waypoints.some((step) => step.level !== movement.origin.level)) return true;
   if (!token.object || !token.parent.isView) return false;
-  let previous = movement.origin;
-  let origin = token.getMovementOrigin(previous);
+  let origin = token.getMovementOrigin(movement.origin);
   for (const step of movement.passed.waypoints) {
-    if (previous.level !== step.level) return true;
     const destination = token.getMovementOrigin(step);
     if (token.object.checkCollision(destination, { origin, type: "move", mode: "any" })) return true;
     origin = destination;
-    previous = step;
   }
   return false;
 }
@@ -31,8 +36,9 @@ export function onPreMoveToken(token, movement, operation) {
   const warp = setting("tokenWarpEnable") && !isExcluded(token.parent);
   const instant =
     (gm && setting("noTokenAnimationAsGM")) ||
-    (warp && (setting("tokenWarpDefaultTokenAnimationSwitch") || game.keyboard.downKeys.has("KeyQ")));
-  const checkWalls = setting("doNotRevealMyMap") || (warp && gm && setting("tokenWarpWallsCancelTokenAnimation"));
+    (warp && (setting("tokenWarpDefaultTokenAnimationSwitch") || instantHeld));
+  const mode = setting("wallMode");
+  const checkWalls = mode === "all" || (mode === "gm" && gm && warp);
 
   if (instant || (checkWalls && crossesWall(token, movement))) {
     operation.animate = false;

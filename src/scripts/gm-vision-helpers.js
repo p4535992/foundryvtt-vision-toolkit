@@ -3,8 +3,14 @@ import { HatchFilter } from "./hatch-filter.js";
 import { setting } from "./settings.js";
 
 let active = false;
+let preview = false;
 let fog;
 let darknessFilter;
+
+export function previewGmVision(value) {
+  preview = value;
+  refreshGmVision();
+}
 
 function available() {
   return game.user.isGM && !game.modules.get("gm-vision")?.active && !game.settings.get("core", "noCanvas");
@@ -18,7 +24,7 @@ export function toggleGmVision() {
 
 export function refreshGmVision() {
   if (!available()) return;
-  active = setting("enableGmVision") && setting("activeGmVision");
+  active = !preview && setting("enableGmVision") && setting("activeGmVision");
   if (!canvas.ready) return;
   canvas.perception.update({ refreshVision: true });
   ui.controls.render();
@@ -47,13 +53,15 @@ function tokenVisibility(wrapped) {
 // Keep the configured filter chain, including any system-specific post-processing.
 function extendIlluminationFilter() {
   CONFIG.Canvas.visualEffectsMaskingFilter = class extends CONFIG.Canvas.visualEffectsMaskingFilter {
-    static defaultUniforms = { ...super.defaultUniforms, visionToolkitActive: false };
-    static fragmentHeader = `${super.fragmentHeader}\nuniform bool visionToolkitActive;\n`;
+    static defaultUniforms = { ...super.defaultUniforms, visionToolkitActive: false, visionToolkitBrightness: 0.5 };
+    static fragmentHeader = `${super.fragmentHeader}\nuniform bool visionToolkitActive;\nuniform float visionToolkitBrightness;\n`;
 
     static fragmentPostProcess(modes) {
       return `${super.fragmentPostProcess(modes)}
         if (visionToolkitActive && mode == ${this.FILTER_MODES.ILLUMINATION}) {
-          finalColor.rgb = 0.5 + 0.5 * sqrt(max(finalColor.rgb, vec3(0.0)));
+          vec3 bright = 0.5 + 0.5 * sqrt(max(finalColor.rgb, vec3(0.0)));
+          finalColor.rgb = mix(finalColor.rgb, bright, min(1.0, 2.0 * visionToolkitBrightness));
+          finalColor.rgb = mix(finalColor.rgb, vec3(1.0), max(0.0, 2.0 * visionToolkitBrightness - 1.0));
         }`;
     }
   };
@@ -69,6 +77,7 @@ export function registerGmVision() {
   Hooks.on("drawCanvasVisibility", (group) => {
     fog = group.addChild(new PIXI.LegacyGraphics().beginFill(0xffffff).drawShape(canvas.dimensions.rect).endFill());
     fog.visible = active;
+    fog.alpha = setting("fogReveal") / 100;
   });
   Hooks.on("drawCanvasDarknessEffects", (layer) => {
     darknessFilter = new PIXI.AlphaFilter(0.5);
@@ -76,12 +85,23 @@ export function registerGmVision() {
     layer.filters = [...(layer.filters ?? []), darknessFilter];
   });
   Hooks.on("sightRefresh", () => {
-    if (fog) fog.visible = active;
-    if (darknessFilter) darknessFilter.enabled = active;
+    if (fog) {
+      fog.visible = active;
+      fog.alpha = setting("fogReveal") / 100;
+    }
+    if (darknessFilter) {
+      darknessFilter.enabled = active;
+      darknessFilter.alpha = 1 - setting("brightness") / 100;
+    }
     const uniforms = canvas.effects.illumination.filter?.uniforms;
-    if (uniforms) uniforms.visionToolkitActive = active;
+    if (uniforms) {
+      uniforms.visionToolkitActive = active;
+      uniforms.visionToolkitBrightness = setting("brightness") / 100;
+    }
   });
   Hooks.on("canvasTearDown", () => {
+    preview = false;
+    active = setting("enableGmVision") && setting("activeGmVision");
     fog = undefined;
     darknessFilter = undefined;
   });

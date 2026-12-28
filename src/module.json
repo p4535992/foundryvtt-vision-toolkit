@@ -2,7 +2,7 @@
   "id": "vision-toolkit",
   "title": "Vision Toolkit",
   "description": "Control token vision, fog of war, hidden light sources and movement animations in Foundry VTT.",
-  "version": "14.0.0-dev.1",
+  "version": "14.0.0-dev.2",
   "compatibility": {
     "minimum": "14",
     "verified": "14",
@@ -29,6 +29,11 @@
       "lang": "de",
       "name": "Deutsch",
       "path": "lang/de.json"
+    },
+    {
+      "lang": "it",
+      "name": "Italiano",
+      "path": "lang/it.json"
     }
   ],
   "packs": [],

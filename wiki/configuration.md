@@ -1,13 +1,25 @@
 # Configuration
 
-Open **Configure Settings → Vision Toolkit** as a GM. The feature settings apply to the world. The active GM Vision mode and debug logging are local to each client. Vision settings update the current scene. Movement settings apply to the next move.
+Open **Configure Settings → Vision Toolkit** as a GM. The feature settings apply to the world. GM Vision mode, brightness, fog transparency and debug logging are local to each client. Vision settings update the current scene. Movement settings apply to the next move.
 
 ## GM controls
 
 - **Ctrl+I** toggles **Ignore Token Vision** in the token controls. Use it to move a sighted token while keeping the map in view. It starts off each time you load the world.
 - **Ctrl+G** or a right-click on **Lighting Controls** toggles **GM Vision**. The lighting icon fills in while the mode is active. It is off by default and remembers your last selection.
 
-You can reassign both shortcuts in **Configure Controls** under **Vision Toolkit**.
+- Use **Vision Toolkit** in the token toolbar to adjust **Brightness boost** (50% by default) and **Fog transparency** (100%) while GM Vision is active. These controls affect the GM display only. They leave the scene’s darkness and exploration history intact.
+- Hold **V** with a sighted token selected to temporarily suspend the built-in GM view overrides. Release it to restore your previous view. This shows token sight, which may differ from a player’s combined sight and explored fog.
+
+Reassign shortcuts under **Configure Controls → Vision Toolkit**.
+
+### Transfer tokens
+
+Select one or more unlocked tokens. Press **Shift+J** or use **Transfer tokens** (stairs) in the token controls. Choose any available level of the current scene.
+
+- **Keep coordinates** changes level without changing map coordinates.
+- **Pick a point** switches the GM view to the chosen level. Click to place the first selected token there. Other selected tokens keep their offsets. **Esc** cancels before placement.
+
+The transfer preserves height relative to the source level’s base as far as the destination allows. It skips movement animation, ruler and wall constraints even in excluded scenes. It does not expose a path between the endpoints. Normal token sight and light apply at arrival. A hidden token still follows the hidden-source options below.
 
 ## Vision
 
@@ -22,20 +34,19 @@ The two hidden-token options use the token’s **Hidden** flag. Sight is limited
 
 ## Movement
 
-| Setting                                  | Default | Effect                                                                                            |
-| ---------------------------------------- | ------- | ------------------------------------------------------------------------------------------------- |
-| Ignore Token Vision While Dragging       | Off     | Temporarily ignores token vision on the GM client during a drag with a sighted token.             |
-| Disable Token Movement Animations for GM | Off     | Skips the animation for moves initiated by the GM.                                                |
-| Skip Animation Through Walls             | On      | Skips animations across a blocking wall or a change of level.                                     |
-| Enable Token Warp                        | On      | Enables the next four settings and the **Q** modifier.                                            |
-| Skip GM Movement Through Walls           | On      | Skips animation when a GM moves a token through a wall or between levels.                         |
-| Skip Movement Animations by Default      | Off     | Makes movement instant in scenes where Token Warp is enabled.                                     |
-| Excluded Scenes                          | Empty   | Enter scene IDs or UUIDs separated by semicolons.                                                 |
-| Token Movement Speed                     | 6       | Sets the speed in grid spaces per second from 1 to 20. Explicit animation speeds take precedence. |
+| Setting                                  | Default   | Effect                                                                                            |
+| ---------------------------------------- | --------- | ------------------------------------------------------------------------------------------------- |
+| Ignore Token Vision While Dragging       | Off       | Temporarily ignores token vision on the GM client during a drag with a sighted token.             |
+| Disable Token Movement Animations for GM | Off       | Skips the animation for moves initiated by the GM.                                                |
+| Skip animation across walls and levels   | All users | Applies to everyone including excluded scenes, only to the GM with Token Warp, or to no one.      |
+| Enable Token Warp                        | On        | Enables the instant movement shortcut, speed and animation settings.                              |
+| Skip Movement Animations by Default      | Off       | Makes movement instant in scenes where Token Warp is enabled.                                     |
+| Excluded Scenes                          | Empty     | Choose scenes by name under **Vision Toolkit → Excluded scenes**.                                 |
+| Token Movement Speed                     | 6         | Sets the speed in grid spaces per second from 1 to 20. Explicit animation speeds take precedence. |
 
-Hold **Q** when committing a move to skip its animation. Token Warp respects scene exclusions. **Skip Animation Through Walls** and **Disable Token Movement Animations for GM** operate independently. For example, to skip wall crossings only on GM moves, turn off **Skip Animation Through Walls** and keep **Skip GM Movement Through Walls** on.
+Hold **J** to skip the animation for a regular move when Token Warp is enabled. Foundry still validates the route. **Q** remains available for elevation. To move directly across walls or between floors use **Transfer tokens** instead.
 
-The controls change how a move is displayed. Foundry decides where the token can move.
+When upgrading, the old general wall setting takes precedence. If it was off, the GM wall setting selects either **GM only with Token Warp** or **No one**. The all-GM movement override remains independent.
 
 ## Other modules
 
@@ -45,7 +56,7 @@ Vision Toolkit skips the embedded GM Vision or Reveal Observable Tokens implemen
 
 ## Troubleshooting
 
-If an excluded scene still skips animations, check the two independent movement options above. If a GM shortcut does nothing, check the canvas, the keybinding and whether the standalone module is active.
+If an excluded scene still skips animations, check the **All users** wall rule and the GM animation override. If a GM shortcut does nothing, check the canvas, the keybinding and whether the standalone module is active.
 
 For other problems, select **Enable debugging** on the affected client, open the console with **F12** and repeat the action. Include the relevant errors in your [bug report](https://github.com/p4535992/foundryvtt-vision-toolkit/issues). Remove private information from logs and screenshots.
 

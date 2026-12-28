@@ -32,27 +32,50 @@ export function registerSettings(refreshGmVision) {
 
   register("disableVisionOnDragAsGM", false);
   register("noTokenAnimationAsGM", false);
-  register("enableGmVision", true, { onChange: refreshGmVision });
-  register("enableRevealObservableTokens", false, { onChange: refreshVisibility });
+  const integrated = !game.modules.get("gm-vision")?.active;
+  register("enableGmVision", true, { config: integrated, onChange: refreshGmVision });
+  for (const [key, value] of [
+    ["brightness", 50],
+    ["fogReveal", 100],
+  ]) {
+    register(key, value, {
+      type: Number,
+      range: { min: 0, max: 100, step: 5 },
+      scope: "client",
+      config: false,
+      onChange: refreshGmVision,
+    });
+  }
+  register("enableRevealObservableTokens", false, {
+    config: !game.modules.get("reveal-observable-tokens")?.active,
+    onChange: refreshVisibility,
+  });
   register("activeGmVision", false, { scope: "client", config: false, onChange: refreshGmVision });
-  register("doNotRevealMyMap", true);
+
   register("invisibleTokensCanSee", false, { onChange: refreshHiddenSources });
   register("invisibleTokensEmitLight", false, { onChange: refreshHiddenSources });
   register("tokenWarpEnable", true);
-  register("tokenWarpWallsCancelTokenAnimation", true);
+  // Derive the initial choice from the world before anyone uses the new selector.
+  register("doNotRevealMyMap", true, { config: false });
+  register("tokenWarpWallsCancelTokenAnimation", true, { config: false });
+  const previous = setting("doNotRevealMyMap") ? "all" : setting("tokenWarpWallsCancelTokenAnimation") ? "gm" : "none";
+  register("wallMode", previous, {
+    type: String,
+    choices: Object.fromEntries(["all", "gm", "none"].map((mode) => [mode, MODULE_ID + ".walls." + mode])),
+  });
   register("tokenWarpDefaultTokenAnimationSwitch", false);
-  register("tokenWarpExcludedScenes", "", { type: String });
+  register("tokenWarpExcludedScenes", "", { type: String, config: false });
   register("tokenWarpDefaultTokenAnimation", 6, { type: Number, range: { min: 1, max: 20, step: 1 } });
   register("debug", false, { scope: "client" });
 }
 
-export function registerShortcut(name, key, onDown) {
-  const { CONTROL } = foundry.helpers.interaction.KeyboardManager.MODIFIER_KEYS;
+export function registerShortcut(name, key, onDown, { modifiers = [], restricted = true, onUp } = {}) {
   game.keybindings.register(MODULE_ID, name, {
     name: `${MODULE_ID}.keybinding.${name}.name`,
     hint: `${MODULE_ID}.keybinding.${name}.hint`,
-    editable: [{ key, modifiers: [CONTROL] }],
-    restricted: true,
+    editable: [{ key, modifiers }],
+    restricted,
     onDown,
+    onUp,
   });
 }

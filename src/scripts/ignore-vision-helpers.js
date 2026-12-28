@@ -3,10 +3,23 @@ import { setting } from "./settings.js";
 
 let ignoreVision = false;
 let dragging = false;
+let preview = false;
+
+export function isIgnoring() {
+  return ignoreVision;
+}
+
+export function previewToken(value) {
+  if (value === preview) return false;
+  if (value && (!canvas.ready || !canvas.tokens.controlled.some((t) => t.hasSight))) return false;
+  preview = value;
+  refresh();
+  return true;
+}
 
 function refresh() {
   if (!canvas.ready) return;
-  if (!ignoreVision && !dragging) {
+  if (preview || (!ignoreVision && !dragging)) {
     for (const token of canvas.tokens.controlled) token.initializeVisionSource();
   }
   canvas.perception.update({ refreshVision: true });
@@ -68,11 +81,12 @@ export function registerIgnoreVision() {
   Hooks.on("getSceneControlButtons", addControl);
   Hooks.on("canvasTearDown", () => {
     dragging = false;
+    preview = false;
   });
   libWrapper.register(
     MODULE_ID,
     "CONFIG.Canvas.groups.visibility.groupClass.prototype.tokenVision",
-    (wrapped) => wrapped() && !ignoreVision && !dragging,
+    (wrapped) => wrapped() && (preview || (!ignoreVision && !dragging)),
     "WRAPPER",
   );
   libWrapper.register(MODULE_ID, "CONFIG.Token.objectClass.prototype._initializeDragLeft", startDrag, "WRAPPER");

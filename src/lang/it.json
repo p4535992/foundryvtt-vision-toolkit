@@ -1,0 +1,129 @@
+{
+  "vision-toolkit": {
+    "keybinding": {
+      "toggleVision": {
+        "name": "Ignora la vista del token",
+        "hint": "Mostra l’intera mappa solo al GM."
+      },
+      "activeGmVision": {
+        "name": "Attiva o disattiva Visione GM",
+        "hint": "Schiarisce la scena e mostra nebbia e token al GM."
+      },
+      "instant": {
+        "name": "Movimento istantaneo",
+        "hint": "Tieni premuto mentre sposti un token per saltare l’animazione nelle scene con Token Warp."
+      },
+      "transfer": {
+        "name": "Trasferisci token",
+        "hint": "Sposta i token selezionati in un punto o su un altro livello della scena."
+      },
+      "preview": {
+        "name": "Anteprima vista token",
+        "hint": "Tieni premuto per sospendere le modalità GM integrate e guardare attraverso i token selezionati con vista."
+      }
+    },
+    "toggle": "Ignora la vista del token",
+    "missingLibWrapper": "Vision Toolkit richiede libWrapper. Installalo, attivalo e ricarica il mondo.",
+    "setting": {
+      "disableVisionOnDragAsGM": {
+        "name": "Ignora vista durante il trascinamento",
+        "hint": "Mostra la mappa al GM durante il trascinamento di un token con vista. Al rilascio o annullamento ripristina la vista precedente."
+      },
+      "noTokenAnimationAsGM": {
+        "name": "Movimento istantaneo del GM",
+        "hint": "Salta le animazioni dei movimenti avviati da un GM."
+      },
+      "enableGmVision": {
+        "name": "Abilita Visione GM",
+        "hint": "Permette ai GM di schiarire la scena e vedere le zone inesplorate e i token fuori vista."
+      },
+      "enableRevealObservableTokens": {
+        "name": "Mostra token osservabili",
+        "hint": "Mostra ai giocatori i token non nascosti di attori che possono osservare o controllare. Le strisce indicano i token fuori vista."
+      },
+      "activeGmVision": {
+        "name": "Visione GM",
+        "hint": "Mostra le zone inesplorate e i token solo a questo GM."
+      },
+      "doNotRevealMyMap": {
+        "name": "Protezione muri",
+        "hint": "Impostazione precedente per tutti gli utenti."
+      },
+      "invisibleTokensCanSee": {
+        "name": "I token nascosti possono vedere",
+        "hint": "I giocatori mantengono la visuale dei propri token nascosti con vista sul livello corrente."
+      },
+      "invisibleTokensEmitLight": {
+        "name": "I token nascosti emettono luce",
+        "hint": "Mantiene la luce configurata. Può rivelare la posizione del token nascosto."
+      },
+      "tokenWarpEnable": {
+        "name": "Abilita Token Warp",
+        "hint": "Usa il comando di movimento istantaneo e le opzioni di velocità e animazione. Gestisci le esclusioni nel pannello Vision Toolkit dei token."
+      },
+      "tokenWarpWallsCancelTokenAnimation": {
+        "name": "Protezione muri del GM",
+        "hint": "Impostazione precedente di Token Warp."
+      },
+      "tokenWarpDefaultTokenAnimationSwitch": {
+        "name": "Movimento istantaneo predefinito",
+        "hint": "Salta le animazioni nelle scene con Token Warp attivo."
+      },
+      "tokenWarpExcludedScenes": {
+        "name": "Scene escluse",
+        "hint": "Scene escluse da Token Warp."
+      },
+      "tokenWarpDefaultTokenAnimation": {
+        "name": "Velocità del token",
+        "hint": "Velocità in caselle al secondo. Le velocità esplicite hanno la precedenza."
+      },
+      "debug": {
+        "name": "Abilita debug",
+        "hint": "Registra le animazioni saltate nella console del browser."
+      },
+      "brightness": {
+        "name": "Schiarimento",
+        "hint": "Regola la luminosità della tua vista GM."
+      },
+      "fogReveal": {
+        "name": "Trasparenza nebbia",
+        "hint": "Regola quanto vedi della mappa inesplorata nella tua vista GM."
+      },
+      "wallMode": {
+        "name": "Salta animazione attraverso muri e livelli",
+        "hint": "Tutti include le scene escluse. Solo GM richiede Token Warp nella scena. Il comando Trasferisci token è sempre istantaneo."
+      }
+    },
+    "walls": {
+      "all": "Tutti",
+      "gm": "Solo GM con Token Warp",
+      "none": "Nessuno"
+    },
+    "panel": {
+      "local": "Solo la tua vista GM",
+      "external": "GM Vision è gestito dal modulo autonomo.",
+      "disabled": "Visione GM disattivata nelle impostazioni del mondo.",
+      "compare": "Tieni premuto per la vista del token",
+      "movement": "Movimento · Regole del mondo",
+      "off": "Token Warp disattivato.",
+      "excluded": "Scena esclusa da Token Warp.",
+      "on": "Token Warp attivo in questa scena.",
+      "scenes": "Scene escluse",
+      "select": "Seleziona le scene da escludere da Token Warp per tutti. Usa Ctrl o Cmd per la selezione multipla."
+    },
+    "transfer": {
+      "title": "Trasferisci token",
+      "level": "Livello di arrivo · {count} selezionati",
+      "hint": "Trasferimento diretto senza esplorare il tragitto. All’arrivo vale la vista normale. I token bloccati non possono essere trasferiti.",
+      "pick": "Scegli punto",
+      "keep": "Stesse coordinate",
+      "destination": "{level} · Clicca sulla destinazione o premi Esc per annullare",
+      "changed": "Scena o token modificati. Ripeti la selezione.",
+      "bounds": "Il gruppo uscirebbe dalla mappa. Scegli un altro punto.",
+      "same": "I token sono già in posizione.",
+      "failed": "Trasferimento incompleto. Controlla le posizioni dei token.",
+      "select": "Seleziona almeno un token.",
+      "locked": "Sblocca i token e termina il trascinamento prima di procedere."
+    }
+  }
+}
