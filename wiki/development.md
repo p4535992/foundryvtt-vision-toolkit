@@ -4,7 +4,7 @@ Vision Toolkit runs as native JavaScript modules. The current source tree has no
 
 ## Local setup
 
-1. Use a separate Foundry VTT 14 test world with D&D 5e 6.1.2 or later and libWrapper. Keep the checkout outside Foundry’s data directory.
+1. Use a separate Foundry VTT 14 test world with your chosen game system and libWrapper. Keep the checkout outside Foundry’s data directory.
 2. With Foundry stopped, copy the **contents** of [src/](../src/) into a new `Data/modules/vision-toolkit/` directory. The manifest must be at `Data/modules/vision-toolkit/module.json`. Keep any existing installation separate.
 3. Start Foundry and enable libWrapper and Vision Toolkit. Run the [GM and player checks](verification.md).
 4. After editing JavaScript, copy the changed files into the same relative paths and reload the clients. Restart Foundry after editing the manifest.
@@ -40,6 +40,9 @@ Write the [project README](../README.md) for GMs and players. Keep the summary, 
 
 Keep `id`, `title` and `version` in the manifest consistent with `MODULE_ID`, `MODULE_TITLE` and `MODULE_VERSION`. The package name and version match the manifest ID and version. Keep the package license reference pointed at [LICENSE](../LICENSE).
 
-Record work under `## [Unreleased]` in the [changelog](../CHANGELOG.md). At release time, move the notes under a dated heading such as `## [2.1.13] - 2024-07-23`, grouped by change type. The development manifest omits release URLs. Add the update feed and the matching ZIP URL when packaging a release. Keep the Foundry 12 release links separate.
+Record work under `## [Unreleased]` in the [changelog](../CHANGELOG.md). At release time, move the notes under a dated heading such as `## [14.0.0] - 2026-12-28` and keep the empty Unreleased heading. Use the version without a leading `v` as the release tag. Keep the Foundry 12 release links separate.
 
-Review [third-party notices](../THIRD_PARTY_NOTICES.md) and retain the applicable licenses with any distribution. Check that the release manifest points to its matching ZIP and that the archive contains `vision-toolkit/module.json` before sharing installation links.
+1. Copy the contents of `src/` into a fresh staging directory. Add `CHANGELOG.md`, `LICENSE`, `LICENSES/GPL-3.0.txt` and [the third-party notices](../THIRD_PARTY_NOTICES.md) under `assets/docs/`, preserving the relative paths.
+2. Package the staged directory with `packageExistingDirectory` from the [JavaScript template’s release helper](https://github.com/p4535992/foundryvtt-module-template/blob/1292b7d9f6fead06de96a2bff86fb58a23d70830/build/release.js). Pass this repository’s root as `projectRoot`, the staged directory as `moduleDirectory`, `artifacts/` as `artifactDirectory`, the version as `tag` and `p4535992/foundryvtt-vision-toolkit` as `repository`.
+3. Check that `artifacts/module.json` matches `vision-toolkit/module.json` inside `artifacts/module.zip` byte for byte. Only the generated manifests have release URLs. Stable builds use the latest stable manifest for updates and the exact tag for the ZIP.
+4. Test the ZIP in Foundry before publishing. Attach `module.json` and `module.zip` to the release. The other generated files are for verification and release notes.

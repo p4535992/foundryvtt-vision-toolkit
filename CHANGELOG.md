@@ -4,6 +4,8 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dates f
 
 ## [Unreleased]
 
+## [14.0.0] - 2026-12-28
+
 ### Added
 
 - Add a read-only player and party perspective for GMs with Shift+V, a player selector and saved fog for the current level. Declare a conflict with Player Perspective.
@@ -15,6 +17,7 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dates f
 
 ### Changed
 
+- Allow Vision Toolkit to run across game systems by removing the D&D 5e restriction.
 - Target Foundry 14 and keep the module ID and previous setting keys. Combine the two wall rules into a single choice.
 - Move the instant movement shortcut from Q to a rebindable J. Reserve Shift+J for GM transfers and V for temporary token sight.
 - Align GM Vision and Reveal Observable Tokens with upstream versions 2.0.5 and 2.0.3. Defer to the standalone modules when active.
