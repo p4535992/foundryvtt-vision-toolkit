@@ -15,71 +15,104 @@
 
 ## Summary
 
-Vision Toolkit lets a GM move tokens without losing sight of the map. You can brighten a dark scene, see which tokens are outside the party’s view and skip movement animations that would reveal rooms behind walls.
+Vision Toolkit gives game masters more control over what they see and how tokens move in Foundry VTT. Keep the entire map visible while managing tokens, inspect the world from a player's point of view, and move characters through complex maps without accidentally revealing unexplored areas.
 
-**Vision Toolkit 14.0.0** · Foundry VTT 14 · System agnostic · [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) required
-
-[Settings guide](wiki/configuration.md) · [Documentation](wiki/README.md) · [Changelog](CHANGELOG.md)
+The module is system agnostic and available in English, German and Italian.
 
 ## Features
 
-Open **Vision Toolkit** in the token controls. Adjust brightness and fog transparency for your own GM view. Hold **V** with a sighted token selected to compare its view, then release to restore your previous view.
+### Unrestricted map view
 
-### Preview a player’s map
+Keep the entire scene visible while selecting and controlling a token, without being limited by its field of vision. Press **Ctrl+I** to switch between the full map and normal token vision. You can also enable this behavior only while dragging a token, so the previous view returns automatically when you drop it or cancel the movement.
 
-Press **Shift+V** or choose **Player perspective** in the token toolbar. Select a player or **Party · all players**. The preview combines current sight with saved exploration on the GM’s current scene level. Drag to pan, scroll to zoom and press **Esc** to return to your GM view.
+### Adjustable lighting and fog
 
-The preview works with offline players. It simulates their permissions and sight with no token selected. Their latest unsaved exploration, camera and personal display settings can differ. See [Player perspective](wiki/configuration.md#player-perspective) for shared fog and module conflicts.
+Brighten dark scenes and look through unexplored fog without changing what players see. Press **Ctrl+G** or right-click the lighting controls to toggle the enhanced view. Open the Vision Toolkit panel in the token toolbar to adjust brightness and fog transparency independently. Tokens that would otherwise be unseen are marked with diagonal stripes.
 
-### Transfer a token between levels
+![A token with the striped visibility overlay](wiki/demo.png)
 
-1. Select one or more unlocked tokens and press **Shift+J** or click **Transfer tokens** in the token controls.
-2. Choose a level in the same scene. Use **Keep coordinates** to move vertically or **Pick a point** to click a destination. Press **Esc** before placing to cancel.
-3. Players see normally at the destination. The transfer skips intermediate positions and leaves previously explored fog intact.
+### Temporary sight preview
 
-For a regular move, hold **J** to skip its animation where Token Warp is enabled. **Q** remains available for Foundry’s elevation controls.
+Hold **V** with a sighted token selected to temporarily suspend the enhanced map view and see through the selected token's eyes. Release the key to restore your previous view. This is useful for quickly checking whether a character can see an enemy, a doorway or a particular part of the map.
 
-With **Pick a point**, a translucent preview shows where each token will land. Only the GM making the move sees the preview. Purple stairs show the destination level and height. A red lock means the transfer is blocked. A green check confirms arrival. Customize these cues in **Vision Toolkit → [Movement indicators](wiki/configuration.md#movement-indicators)**.
+### Player and party view
 
-### Quick reference
+Press **Shift+V** to preview the scene from the perspective of an individual player or the entire party, including offline players. The preview combines current sight with saved exploration on the current scene level, taking token permissions and shared fog into account. You can switch between players, refresh saved exploration, pan and zoom without modifying their sessions or exploration history. Press **Esc** to return to the GM view.
 
-| As a GM, I want to…                                  | What to do                                                                                                               |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| See the whole map while moving a sighted token       | Press **Ctrl+I** or select **Ignore Token Vision** in the token controls. Toggle it again to return to the token’s view. |
-| See through fog and brighten the scene               | Press **Ctrl+G** or right-click **Lighting Controls**. A solid light bulb indicates that GM Vision is active.            |
-| Keep the map visible only during a drag              | Enable **Ignore Token Vision While Dragging**. Dropping the token or cancelling the drag restores token vision.          |
-| Move a token through a wall without showing the path | Set **Skip animation across walls and levels** to **All users**. You can also disable all GM movement animations.        |
+The preview simulates the player's view with no token selected; unsaved exploration and personal display settings may differ from their actual screen. The combined party view may include information known to only one player.
 
-While active, GM Vision marks hidden or otherwise unseen tokens with diagonal stripes.
+### Direct token relocation
 
-![A token with the striped GM Vision overlay](wiki/demo.png)
+Select one or more unlocked tokens and press **Shift+J** to move them directly to another position or level within the same scene. Keep their map coordinates when changing floors, or choose a destination by clicking on the map. Groups retain their relative positions and, where possible, their relative height above the floor.
 
-Under **Configure Settings → Vision Toolkit**, the GM can also let hidden tokens retain sight or emit light. **Enable Reveal Observable Tokens** lets players see non-hidden tokens outside their normal view when they have Observer or Owner permission on the actor.
+The placement preview shows where each token will arrive before confirming the transfer. Press **Esc** to cancel. The move skips intermediate positions and animation, so unexplored areas along the route remain hidden while normal sight and lighting apply at the destination.
+
+### Visual movement feedback
+
+Special movements provide visual feedback visible only to the GM performing them. Colored icons and rings distinguish level changes, instant moves, wall crossings, blocked placements and successful arrivals. Level changes also show the destination elevation. The arrival indicator can pulse to confirm that the move completed.
+
+Colors, opacity, display duration and arrival animation can be customized in the Vision Toolkit panel. Indicators can also be disabled entirely.
+
+### Movement speed and instant movement
+
+Adjust the default movement speed from 1 to 20 grid spaces per second, hold **J** to move instantly, or configure eligible moves to always skip animation. A separate setting allows all GM-initiated moves to skip animation.
+
+You can also select which scenes should use these movement options. The panel shows whether the current scene is included. Normal movement continues to respect Foundry's movement constraints, and explicit animation settings take precedence over the default speed.
+
+### Concealed movement across walls and floors
+
+Prevent movement animations from exposing rooms behind walls or intermediate floors when Foundry permits a token to cross them. Choose whether these animations should be skipped for everyone, only for the GM in eligible scenes, or for no one. This setting changes the animation, not movement permissions.
+
+### Sight and lighting for hidden tokens
+
+Independently allow hidden tokens to retain sight or continue emitting their configured light. Players who own or control an eligible hidden token can keep seeing through it, and hidden light sources can illuminate the scene within their configured darkness range. Remember that emitted light may reveal a hidden token's location.
+
+### Permission-based visibility
+
+Allow players to see non-hidden tokens belonging to actors they have Observer or Owner permission on, even when those tokens are outside their normal field of vision. Diagonal stripes distinguish tokens revealed this way. Tokens deliberately hidden by the GM or excluded by the current level remain concealed.
+
+### Keyboard shortcuts
+
+| Shortcut      | Action                                      |
+| ------------- | ------------------------------------------- |
+| **Ctrl+I**    | Toggle unrestricted map view                |
+| **Ctrl+G**    | Toggle enhanced lighting and fog visibility |
+| **Hold V**    | Temporarily preview token sight             |
+| **Shift+V**   | Preview an individual player or the party   |
+| **Hold J**    | Move instantly                              |
+| **Shift+J**   | Relocate selected tokens                    |
+| **Esc**       | Exit the preview or cancel placement        |
+
+Shortcuts can be reassigned under **Configure Controls → Vision Toolkit**. World-wide feature options are available under **Configure Settings → Vision Toolkit**, while personal display and indicator preferences are available in the Vision Toolkit token-toolbar panel.
 
 ## Installation
 
-| Foundry VTT | Vision Toolkit | Installation files                                                                                                                                                                                        |
-| ----------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 14          | 14.0.0         | [Manifest](https://github.com/p4535992/foundryvtt-vision-toolkit/releases/download/14.0.0/module.json) · [ZIP](https://github.com/p4535992/foundryvtt-vision-toolkit/releases/download/14.0.0/module.zip) |
-| 12          | 2.1.13         | [Manifest](https://github.com/p4535992/foundryvtt-vision-toolkit/releases/download/2.1.13/module.json) · [ZIP](https://github.com/p4535992/foundryvtt-vision-toolkit/releases/download/2.1.13/module.zip) |
+Install Vision Toolkit using Foundry's add-on module browser, when listed, or the latest stable manifest:
 
-1. In **Setup → Add-on Modules → Install Module**, install **libWrapper**.
-2. Copy the manifest link for your Foundry version into **Manifest URL** and click **Install**. For a manual installation, extract the matching ZIP into `Data/modules/` and restart Foundry.
-3. Check [overlapping modules](wiki/configuration.md#other-modules). Disable **Player Perspective** before enabling Vision Toolkit 14. Open **Manage Modules** in the world and enable **libWrapper** and **Vision Toolkit**.
-4. As GM, select a sighted token and press **Ctrl+I** twice to compare the full map with the token’s view.
+- [Manifest URL](https://github.com/p4535992/foundryvtt-vision-toolkit/releases/latest/download/module.json)
+- [Module ZIP](https://github.com/p4535992/foundryvtt-vision-toolkit/releases/latest/download/module.zip)
+- [All releases](https://github.com/p4535992/foundryvtt-vision-toolkit/releases)
 
-The [stable update feed](https://github.com/p4535992/foundryvtt-vision-toolkit/releases/latest/download/module.json) tracks the latest stable release. For development, follow [local setup](wiki/development.md#local-setup).
+1. Open **Setup → Add-on Modules → Install Module**.
+2. Paste the manifest URL into **Manifest URL** and click **Install**. Install any dependencies required by the manifest.
+3. Open your world and enable Vision Toolkit and its required dependencies under **Manage Modules**.
+
+For manual installation, extract the module ZIP into `Data/modules/` and restart Foundry. Check the compatibility badge and manifest before installing.
+
+## Documentation
+
+[Settings guide](wiki/configuration.md) · [Documentation](wiki/README.md) · [Changelog](CHANGELOG.md)
 
 ## Issues
 
-Search [GitHub Issues](https://github.com/p4535992/foundryvtt-vision-toolkit/issues) before opening a report. Include the Foundry, system, Vision Toolkit and libWrapper versions, the affected user’s role and the steps to reproduce the problem. You can also use [Bug Reporter](https://foundryvtt.com/packages/bug-reporter/).
+Search [GitHub Issues](https://github.com/p4535992/foundryvtt-vision-toolkit/issues) before opening a report. Include your Foundry, game system and Vision Toolkit versions, the affected user's role, any relevant console errors and the steps to reproduce the problem.
 
 ## Credits
 
-Vision Toolkit grew out of [Ignore Vision](https://github.com/manuelVo/foundryvtt-ignore-vision) by Manuel Vögele. Thanks to mark pearce, MAClavell, Soemer, xaukael, thatlonelybugbear and dev7355608. See the [original projects and credits](THIRD_PARTY_NOTICES.md).
+Thanks to Manuel Vögele, mark pearce, MAClavell, Soemer, xaukael, thatlonelybugbear and dev7355608 for their contributions and inspiration. See [Third-party notices](THIRD_PARTY_NOTICES.md) for original authorship, attribution and licensing details.
 
 [Help translate Vision Toolkit](https://weblate.foundryvtt-hub.com/engage/vision-toolkit/) · [Support p4535992 on Patreon](https://www.patreon.com/p4535992)
 
 ## License
 
-The original work by p4535992 is available under the [MIT License](LICENSE). Contributions from other projects retain their own terms, including the two GPLv3 projects listed in [Third-party notices](THIRD_PARTY_NOTICES.md). Foundry VTT has its own [platform license](https://foundryvtt.com/article/license/).
+The original work by p4535992 is available under the [MIT License](LICENSE). Third-party contributions retain their respective licenses, as documented in [Third-party notices](THIRD_PARTY_NOTICES.md). Foundry VTT has its own [platform license](https://foundryvtt.com/article/license/).
